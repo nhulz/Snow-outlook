@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snoqualmie avalanche terrain map</title>
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -10,14 +10,19 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0b151d);--ink:light-dark(#0e1a24,#e7edf2);--mut:light-dark(#596976,#93a3b1);--line:light-dark(#d6dee5,#22313d);--band:light-dark(#12324a,#0a1f2e);--acc:#f26a1b;--warn:light-dark(#b3360b,#ff9d6b)}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;display:grid;grid-template:auto minmax(0,1fr)/360px minmax(0,1fr);height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
-header{grid-column:1/-1;background:var(--band);color:#f2f7fb;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:26px}h2{font-size:20px;margin:20px 0 6px}
-a{color:inherit}
-header a{color:#c4d4e1;text-underline-offset:3px}
-#panel{overflow-y:auto;padding:14px 16px 24px;border-right:1px solid var(--line)}
-#map{position:relative;min-height:0}
+h1{font-size:23px}h2{font-size:20px;margin:20px 0 6px}
+#map{position:fixed;inset:0}
+#panel{position:fixed;z-index:3;left:14px;top:14px;width:350px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--bg);border-radius:14px;box-shadow:0 4px 24px rgba(8,20,30,.35);overflow:hidden}
+#panel header{padding:14px 16px 10px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#back{position:fixed;z-index:3;left:378px;top:14px;background:var(--bg);font-weight:600;font-size:14px;padding:9px 13px;border-radius:10px;box-shadow:0 1px 6px rgba(8,20,30,.3);text-decoration:none}
+#views{padding:0 16px 12px}
+#scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:2px 16px calc(20px + env(safe-area-inset-bottom))}
+#panel.peek #scroll{display:none}
+#grab{display:none}
+#fold{min-height:32px;font-size:13px}
 .warn{color:var(--warn)}small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
 p{margin:0 0 8px}
 button,select{font:600 14px Barlow,sans-serif;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
@@ -38,8 +43,7 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 .row{display:flex;gap:8px;align-items:center;margin-top:10px}.row label{flex:1;font-size:14px}.row input{width:100%;accent-color:var(--acc)}
 #limits{border-top:1px solid var(--line);margin-top:20px}
 #limits ul{margin:0 0 8px;padding-left:18px}#limits li{margin-bottom:5px}
-#fold{display:none}
-#maperr{position:absolute;z-index:2;left:10px;top:10px;background:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px}
+#maperr{position:absolute;z-index:2;right:60px;top:14px;background:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px}
 .nomap{padding:24px}
 .maplibregl-popup-content{background:var(--bg);color:var(--ink);font:14px/1.4 Barlow,system-ui,sans-serif;padding:14px 16px;border-radius:10px}
 .maplibregl-popup-close-button{color:var(--ink);font-size:20px;min-height:0;width:30px;height:30px;border:0;padding:0}
@@ -47,26 +51,35 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 .maplibregl-popup dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:8px 0}.maplibregl-popup dt{color:var(--mut)}.maplibregl-popup dd{margin:0;font-weight:600}.maplibregl-popup p{margin:0}
 .maplibregl-ctrl-group button{min-height:0;border-radius:0;padding:0}.maplibregl-ctrl-attrib{color:#222}
 @media (max-width:760px){
- body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
- h1{font-size:21px}header{padding:8px 14px}
- #map{grid-row:2}#panel{grid-row:3;border:0;border-top:1px solid var(--line);max-height:34dvh;padding:10px 14px 18px}
- #panel.open{max-height:62dvh}
- #views{grid-template-columns:repeat(4,1fr)}#views button{padding:0 4px;font-size:13px;line-height:1.1}
- #fold{display:block;width:100%;margin-top:10px}#panel:not(.open) .more{display:none}
+ #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;height:var(--sheet,55dvh);border-radius:16px 16px 0 0;transition:height .25s ease-out}
+ #panel.drag{transition:none}#panel.peek #scroll{display:block}
+ #grab{display:block;width:100%;min-height:26px;border:0;padding:0;flex:none;touch-action:none;cursor:grab}
+ #grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--mut);opacity:.6;margin:auto}
+ #grab:focus-visible{outline-offset:-4px}
+ #panel header{padding:0 14px 8px;touch-action:none}h1{font-size:21px}#fold{display:none}
+ #back{left:10px;top:calc(10px + env(safe-area-inset-top))}
+ #views{grid-template-columns:repeat(4,1fr);padding:0 14px 10px}#views button{padding:0 4px;font-size:13px;line-height:1.1}
+ #scroll{padding:2px 14px calc(18px + env(safe-area-inset-bottom))}
  #legend small{display:none}#legend{grid-template-columns:1fr 1fr;gap:5px 10px;font-size:13px}
+ #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:min(var(--sheet,55dvh),58dvh)}
+ #map .maplibregl-ctrl-top-right{top:env(safe-area-inset-top)}
 }
+@media (prefers-reduced-motion:reduce){#panel{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>Snoqualmie avalanche terrain</h1><a href="./">Back to snow outlook</a></header>
-<aside id="panel">
- <p id="fcstatus" role="status">Loading the NWAC forecast…</p>
+<div id="map"><div id="maperr" hidden>Some map tiles didn’t load.</div></div>
+<a id="back" href="./">‹ Snow outlook</a>
+<aside id="panel" aria-label="Forecast and map key">
+ <button id="grab" type="button" aria-label="Resize details"></button>
+ <header><h1>Snoqualmie avalanche terrain</h1><button id="fold" type="button" aria-expanded="true">Hide</button></header>
  <div id="views" role="group" aria-label="What to show">
   <button data-view="hazard">Forecast + terrain</button><button data-view="slope">Slope angle</button><button data-view="aspect">Aspect</button><button data-view="trees">Tree cover</button>
  </div>
+ <div id="scroll">
+ <p id="fcstatus" role="status">Loading the NWAC forecast…</p>
  <ul id="legend"></ul>
- <button id="fold" type="button" aria-expanded="false">Show details</button>
- <div class="more">
+ <div>
   <div id="fc">
    <h2>Avalanche problems</h2><div id="problems"></div>
    <h2>Danger</h2><table id="danger"></table>
@@ -87,8 +100,8 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
    </ul>
   </div>
  </div>
+ </div>
 </aside>
-<div id="map"><div id="maperr" hidden>Some map tiles didn’t load.</div></div>
 <script src="avy-core.js"></script>
 <script type="module" src="map.js"></script>
 </body>

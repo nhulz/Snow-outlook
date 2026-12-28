@@ -159,15 +159,23 @@ function drawForecast() {
 }
 
 // ---------- tap a point ----------
+function reveal(tries = 6) { // tilted ground doesn't pan pixel for pixel, so check again after moving
+  const r = popup && popup.getElement() && popup.getElement().getBoundingClientRect(); if (!r) return;
+  const left = phone.matches ? 8 : 374, right = innerWidth - (phone.matches ? 8 : 60), top = 60;
+  const dx = r.left < left ? r.left - left : r.right > right ? r.right - right : 0, dy = r.top < top ? r.top - top : 0;
+  if (!tries || Math.abs(dx) + Math.abs(dy) < 2) return;
+  map.once('moveend', () => reveal(tries - 1));
+  map.panBy([dx, dy], { duration: still.matches ? 0 : 200 });
+}
 async function inspect(lngLat) {
   const { lng, lat } = lngLat, X = A.lon2x(lng, 14), Y = A.lat2y(lat, 14), x = Math.floor(X), y = Math.floor(Y);
-  popup = popup || new maplibregl.Popup({ maxWidth: '310px', focusAfterOpen: false });
+  popup = popup || new maplibregl.Popup({ anchor: 'bottom', maxWidth: '300px', focusAfterOpen: false });
   popup.setLngLat(lngLat).setHTML('Checking…').addTo(map);
   let a; try { a = await analyse(14, x, y); } catch (e) { popup.setHTML('Terrain didn’t load here. Try again.'); return; }
   const n = Math.floor((Y - y) * 256) * 256 + Math.floor((X - x) * 256);
   const slope = a.slope[n], asp = A.aspectOf(a.asp[n]), ft = a.e[n] * 3.28084, band = A.bandOf(ft), tree = a.canopy[n], up = a.up[n];
   const facts = `<dl><dt>Slope</dt><dd>${Math.round(slope)}°</dd><dt>Faces</dt><dd>${slope < 5 ? 'Flat' : cap(A.ASPECTS[asp])}</dd><dt>Elevation</dt><dd>${(Math.round(ft / 10) * 10).toLocaleString()} ft</dd>${a.known ? `<dt>Tree cover</dt><dd>${tree}%</dd>` : ''}</dl>`;
-  if (!ctx || !A.inZone(lng, lat)) { popup.setHTML(facts + `<p>${ctx ? 'Outside the Snoqualmie Pass forecast zone, so today’s problems aren’t applied here.' : 'No forecast loaded.'}</p>`); return; }
+  if (!ctx || !A.inZone(lng, lat)) { popup.setHTML(facts + `<p>${ctx ? 'Outside the Snoqualmie Pass forecast zone, so today’s problems aren’t applied here.' : 'No forecast loaded.'}</p>`); reveal(); return; }
   const v = A.score(slope, asp, band, tree, up, ctx), lv = A.LEVELS[v & 7];
   const hits = fc.problems.filter((p, i) => (pick == null || i === pick) && p.where[band * 8 + asp]);
   const why = [`Danger is <b>${A.DANGER[fc.today[band]]}</b> at this elevation.`];
@@ -175,7 +183,7 @@ async function inspect(lngLat) {
   else why.push(`${pick == null ? 'No problem is' : 'The selected problem isn’t'} listed for this aspect and elevation.`);
   if (hits.length && slope >= A.RULES.gentle) why.push(tree >= ctx.treeAt[band * 8 + asp] ? 'Dense trees lower the concern a step. They don’t rule out a slide.' : tree >= 25 ? 'The trees here are too open to count on.' : 'Open ground, no help from trees.');
   if (up >= ctx.runout) why.push('<b>Steep slopes above could run onto this spot.</b>');
-  popup.setHTML(`<h3><i style="background:${v & 8 ? stripes : css(lv.color)}"></i>${v & 8 ? (v & 7 ? `${lv.name}, below steep slopes` : A.BELOW.name) : lv.name}</h3>${facts}<p>${why.join(' ')}</p>`);
+  popup.setHTML(`<h3><i style="background:${v & 8 ? stripes : css(lv.color)}"></i>${v & 8 ? (v & 7 ? `${lv.name}, below steep slopes` : A.BELOW.name) : lv.name}</h3>${facts}<p>${why.join(' ')}</p>`); reveal();
 }
 
 // ---------- map ----------
@@ -203,6 +211,8 @@ function startMap() {
     }
   });
   window.avyMap = map;
+  map.setPadding(pad());
+  if (phone.matches) map.once('load', () => { const a = document.querySelector('.maplibregl-ctrl-attrib'); a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
@@ -216,7 +226,53 @@ $('problems').addEventListener('click', e => { const b = e.target.closest('butto
 $('strength').addEventListener('input', e => map && map.setPaintProperty('shade', 'raster-opacity', e.target.value / 100));
 $('tilt').addEventListener('click', () => { const flat = map.getPitch() > 5; map.easeTo({ pitch: flat ? 0 : 55, bearing: flat ? 0 : -20 }); });
 $('places').addEventListener('change', e => { if (!e.target.value) return; const [lon, lat] = e.target.value.split(',').map(Number); map.flyTo({ center: [lon, lat], zoom: 13.6 }); e.target.value = ''; });
-$('fold').addEventListener('click', () => { const open = $('panel').classList.toggle('open'); $('fold').setAttribute('aria-expanded', open); $('fold').textContent = open ? 'Hide details' : 'Show details'; });
+
+// ---------- floating panel ----------
+// Phone: a sheet with three sizes. "half" leaves a square of map above it. Desktop: a card that folds.
+const phone = matchMedia('(max-width:760px)'), panel = $('panel'), still = matchMedia('(prefers-reduced-motion:reduce)');
+let size = 'half';
+const sizes = () => {
+  const h = innerHeight, peek = $('scroll').offsetTop;
+  return { peek, half: Math.max(peek + 90, Math.min(h * .58, Math.max(h * .4, h - innerWidth))), tall: h - 70 };
+};
+// Keep the map's working center in the part you can see.
+const pad = () => phone.matches ? { top: 0, right: 0, left: 0, bottom: Math.min(sizes()[size], sizes().half) }
+  : { top: 0, right: 0, bottom: 0, left: size === 'peek' ? 0 : 364 };
+function setSize(s, move = true) {
+  size = s; panel.classList.toggle('peek', s === 'peek');
+  if (phone.matches) document.documentElement.style.setProperty('--sheet', `${Math.round(sizes()[s])}px`);
+  $('fold').textContent = s === 'peek' ? 'Show' : 'Hide'; $('fold').setAttribute('aria-expanded', s !== 'peek');
+  if (s === 'peek') $('scroll').scrollTop = 0;
+  if (map && move) { map.once('moveend', () => reveal()); map.easeTo({ padding: pad(), duration: still.matches ? 0 : 250 }); }
+}
+$('fold').addEventListener('click', () => setSize(size === 'peek' ? 'half' : 'peek'));
+let drag = null;
+const startDrag = e => { if (!phone.matches || e.button) return; drag = { y: e.clientY, h: panel.offsetHeight, moved: false, t: e.timeStamp, last: e.clientY, v: 0 }; e.currentTarget.setPointerCapture(e.pointerId); };
+const moveDrag = e => {
+  if (!drag) return;
+  const dy = drag.y - e.clientY; if (Math.abs(dy) > 5) drag.moved = true;
+  if (!drag.moved) return;
+  if (e.timeStamp > drag.t) drag.v = (drag.last - e.clientY) / (e.timeStamp - drag.t);
+  drag.t = e.timeStamp; drag.last = e.clientY;
+  panel.classList.add('drag');
+  const z = sizes(); document.documentElement.style.setProperty('--sheet', `${Math.max(z.peek, Math.min(z.tall, drag.h + dy))}px`);
+};
+const endDrag = e => {
+  if (!drag) return; const d = drag; drag = null; panel.classList.remove('drag');
+  if (!d.moved) { if (e.type === 'pointerup') setSize(size === 'half' ? 'tall' : 'half'); return; } // a tap
+  const z = sizes(), v = e.timeStamp - d.t < 80 ? d.v : 0, h = panel.offsetHeight + v * 180; // a flick carries on
+  setSize(Object.keys(z).sort((a, b) => Math.abs(z[a] - h) - Math.abs(z[b] - h))[0]);
+};
+for (const el of [$('grab'), panel.querySelector('header')]) {
+  el.addEventListener('pointerdown', startDrag); el.addEventListener('pointermove', moveDrag);
+  el.addEventListener('pointerup', endDrag); el.addEventListener('pointercancel', endDrag);
+}
+$('grab').addEventListener('keydown', e => {
+  const o = ['peek', 'half', 'tall'], i = o.indexOf(size);
+  const n = e.key === 'ArrowUp' ? i + 1 : e.key === 'ArrowDown' ? i - 1 : e.key === 'Enter' || e.key === ' ' ? (i + 1) % 3 : null;
+  if (n != null) { e.preventDefault(); setSize(o[Math.max(0, Math.min(2, n))]); }
+});
+addEventListener('resize', () => setSize(!phone.matches && size === 'tall' ? 'half' : size));
 
 // A tab left open must not keep showing yesterday's forecast.
 document.addEventListener('visibilitychange', async () => {
@@ -225,4 +281,5 @@ document.addEventListener('visibilitychange', async () => {
 });
 
 await loadForecast(); drawForecast(); legend();
+setSize('half', false);
 try { startMap(); } catch (e) { console.error(e); $('map').innerHTML = '<p class="nomap">This map needs WebGL, which isn’t available in this browser.</p>'; }
