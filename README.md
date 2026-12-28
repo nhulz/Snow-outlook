@@ -17,6 +17,19 @@ How to read it:
 
 To change spots, edit `SPOTS` at the top of `core.js` (name, latitude, longitude, and the elevation in feet to forecast for). To run it locally, open `index.html` in a browser.
 
+## Avalanche terrain map
+`map.html` (with `avy-core.js` and `map.js`) shades the Snoqualmie Pass zone by combining the live NWAC forecast with slope angle, aspect, elevation and tree cover. Tap a point to see why it got its color. Other views show slope angle, aspect or tree cover alone.
+
+- **It's a planning aid, not a safety rating.** Green means gentler ground, not safe ground.
+- The rules (slope cutoffs, how much trees count, how far slides might run) are in `RULES` and `score()` in `avy-core.js`.
+- The forecast comes from the avalanche.org API each time the page opens. If that fails it shows the copy in `data/nwac/forecasts/`, marked as saved.
+- Elevation loads live from the AWS open terrain tiles. Tree cover and the "below steep slopes" check are baked into `data/terrain/` by `scripts/build_terrain.py`.
+- MapLibre GL JS 6.23.1 is in `vendor/maplibre/`. No key or build step.
+- It needs a web server: `python3 -m http.server`, then open `http://localhost:8000/map.html`.
+- Tests: `node --test tests/*.test.js`
+
+Sources: USGS The National Map; AWS Terrain Tiles (USGS 3DEP); canopy height by Meta and World Resources Institute (CC BY 4.0); forecast by NWAC.
+
 ## NWAC avalanche data
 `data/nwac/` holds a snapshot of Northwest Avalanche Center forecasts and the observations they cite. See `data/nwac/README.md`.
 

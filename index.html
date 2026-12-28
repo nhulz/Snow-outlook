@@ -23,6 +23,9 @@ header{background:var(--band);color:#f2f7fb;padding:20px 0 22px}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 #status{font-size:14px;color:#a9c0d2;margin-top:6px}
 #refresh{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#maplink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:8px;color:#fff;font-weight:600;text-decoration:none}
+#maplink:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #refresh:disabled{opacity:.6}
 #refresh:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #storms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:rgba(255,255,255,.14);margin-top:16px;border-radius:10px;overflow:hidden}
@@ -67,7 +70,7 @@ footer{margin-top:28px;background:var(--band);color:#c9d8e4;padding:20px 0 28px;
  <div class="wrap">
   <div class="top">
    <div><h1>Cascades snow, live</h1><div id="status">Loading forecasts…</div></div>
-   <button id="refresh" type="button">Refresh</button>
+   <div class="acts"><a id="maplink" href="map.html">Avalanche map</a><button id="refresh" type="button">Refresh</button></div>
   </div>
   <div id="storms"></div>
  </div>
