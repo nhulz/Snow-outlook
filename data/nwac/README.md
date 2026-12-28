@@ -4,6 +4,7 @@ Plain JSON files. A first version, built by hand from NWAC's published forecasts
 
 ## Files
 - `forecasts/<zone>.json`: latest forecast per zone (10 zones). Danger by elevation (1 Low .. 5 Extreme) for today and tomorrow, avalanche problems (likelihood, size, locations, aspects, elevations, summary; `locations` is the exact danger rose, like `"north upper"`), bottom line, hazard discussion (condensed).
+- `zones.json`: outline and elevation band edges for each zone, from the feed. Refresh with `scripts/update_zones.py`.
 - `history.jsonl`: one line per issued forecast: zone, date, danger, bottom line. Starts Dec 26, 2026.
 - `observations.jsonl`: one line per observation: date, zone, location, observer, aspect, elevation_ft, avalanche_activity, snowpack, source.
 - Lookups: `python3 scripts/query_nwac.py` from the repo root (see the main README).

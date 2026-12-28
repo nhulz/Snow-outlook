@@ -18,13 +18,15 @@ How to read it:
 To change spots, edit `SPOTS` at the top of `core.js` (name, latitude, longitude, and the elevation in feet to forecast for). To run it locally, open `index.html` in a browser.
 
 ## Avalanche terrain map
-`map.html` (with `avy-core.js` and `map.js`) shades the Snoqualmie Pass zone by combining the live NWAC forecast with slope angle, aspect, elevation and tree cover. Tap a point to see why it got its color. Other views show slope angle, aspect or tree cover alone.
+`map.html` (with `avy-core.js` and `map.js`) shades any of the ten NWAC forecast zones by combining the live NWAC forecast with slope angle, aspect, elevation and tree cover. Tap a point to see why it got its color. Other views show slope angle, aspect or tree cover alone.
 
+- Pick a zone at the top of the panel, or link straight to one with `map.html?zone=stevens-pass`. Each zone uses its own forecast, danger rose and elevation bands. Zoomed out, zones show their highest danger rating; tap one to open it.
 - The map fills the screen with the details floating over it. On a phone, drag the details sheet (or tap its handle) to make it small, medium with a square of map above, or tall. On a computer, use Hide / Show.
 - **It's a planning aid, not a safety rating.** Green means gentler ground, not safe ground.
 - The rules (slope cutoffs, how much trees count, how far slides might run) are in `RULES` and `score()` in `avy-core.js`.
 - The forecast comes from the avalanche.org API each time the page opens. If that fails it shows the copy in `data/nwac/forecasts/`, marked as saved.
-- Elevation loads live from the AWS open terrain tiles. Tree cover and the "below steep slopes" check are baked into `data/terrain/` by `scripts/build_terrain.py`.
+- Elevation loads live from the AWS open terrain tiles. Tree cover and the "below steep slopes" check are baked into `data/terrain/` by `scripts/build_terrain.py`, stored in steps to keep the files small.
+- Zone outlines and bands are in `data/nwac/zones.json` (`scripts/update_zones.py`). The page also checks the live feed for changed bands.
 - MapLibre GL JS 6.23.1 is in `vendor/maplibre/`. No key or build step.
 - It needs a web server: `python3 -m http.server`, then open `http://localhost:8000/map.html`.
 - Tests: `node --test tests/*.test.js`
