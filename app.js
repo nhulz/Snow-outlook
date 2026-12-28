@@ -125,7 +125,7 @@
     const s = SPOTS.find(x => x.id === state.sel) || SPOTS[0];
     const keys = state.keys;
     $('dname').textContent = s.name;
-    $('dlinks').innerHTML = `<a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&lon=${s.lon}">NWS forecast</a> · <a href="https://nwac.us/weather/forecast">NWAC mountain weather</a> · NWAC zone: ${esc(s.zone)}`;
+    $('dlinks').innerHTML = `<a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&lon=${s.lon}">NWS forecast</a> · <a href="https://nwac.us/weather/forecast">NWAC mountain weather</a> · <a href="map.html?zone=${s.nwac}">${esc(s.zone)} avalanche map</a>`;
     const rows = keys.map(k => {
       const c = g[s.id][k], n = state.nws[s.id] && state.nws[s.id].blocks[k];
       const models = MODELS.map(m => { const b = state.om[s.id] && state.om[s.id][m.id] && state.om[s.id][m.id][k]; return b && b.snowIn != null ? inch(b.snowIn) : '–'; });

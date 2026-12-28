@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Snoqualmie avalanche terrain map</title>
+<title>Avalanche terrain map</title>
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -13,7 +13,8 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:23px}h2{font-size:20px;margin:20px 0 6px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#zone{flex:1;min-width:0;min-height:42px;font:700 22px "Barlow Condensed",Barlow,sans-serif}h2{font-size:20px;margin:20px 0 6px}
 #map{position:fixed;inset:0}
 #panel{position:fixed;z-index:3;left:14px;top:14px;width:350px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--bg);border-radius:14px;box-shadow:0 4px 24px rgba(8,20,30,.35);overflow:hidden}
 #panel header{padding:14px 16px 10px;display:flex;gap:12px;align-items:center;justify-content:space-between}
@@ -48,7 +49,7 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 .maplibregl-popup-content{background:var(--bg);color:var(--ink);font:14px/1.4 Barlow,system-ui,sans-serif;padding:14px 16px;border-radius:10px}
 .maplibregl-popup-close-button{color:var(--ink);font-size:20px;min-height:0;width:30px;height:30px;border:0;padding:0}
 .maplibregl-popup h3{font-size:19px;display:flex;gap:8px;align-items:center;padding-right:18px}
-.maplibregl-popup dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:8px 0}.maplibregl-popup dt{color:var(--mut)}.maplibregl-popup dd{margin:0;font-weight:600}.maplibregl-popup p{margin:0}
+.maplibregl-popup dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:8px 0}.maplibregl-popup dt{color:var(--mut)}.maplibregl-popup dd{margin:0;font-weight:600}.maplibregl-popup p{margin:0}.maplibregl-popup [data-zone]{margin-top:10px}
 .maplibregl-ctrl-group button{min-height:0;border-radius:0;padding:0}.maplibregl-ctrl-attrib{color:#222}
 @media (max-width:760px){
  #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;height:var(--sheet,55dvh);border-radius:16px 16px 0 0;transition:height .25s ease-out}
@@ -56,11 +57,11 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
  #grab{display:block;width:100%;min-height:26px;border:0;padding:0;flex:none;touch-action:none;cursor:grab}
  #grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--mut);opacity:.6;margin:auto}
  #grab:focus-visible{outline-offset:-4px}
- #panel header{padding:0 14px 8px;touch-action:none}h1{font-size:21px}#fold{display:none}
+ #panel header{padding:0 14px 8px;touch-action:none}#fold{display:none}
  #back{left:10px;top:calc(10px + env(safe-area-inset-top))}
  #views{grid-template-columns:repeat(4,1fr);padding:0 14px 10px}#views button{padding:0 4px;font-size:13px;line-height:1.1}
  #scroll{padding:2px 14px calc(18px + env(safe-area-inset-bottom))}
- #legend small{display:none}#legend{grid-template-columns:1fr 1fr;gap:5px 10px;font-size:13px}
+ #legend small:not(.keep){display:none}#legend{grid-template-columns:1fr 1fr;gap:5px 10px;font-size:13px}
  #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:min(var(--sheet,55dvh),58dvh)}
  #map .maplibregl-ctrl-top-right{top:env(safe-area-inset-top)}
 }
@@ -72,7 +73,7 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 <a id="back" href="./">‹ Snow outlook</a>
 <aside id="panel" aria-label="Forecast and map key">
  <button id="grab" type="button" aria-label="Resize details"></button>
- <header><h1>Snoqualmie avalanche terrain</h1><button id="fold" type="button" aria-expanded="true">Hide</button></header>
+ <header><h1>Avalanche terrain map</h1><select id="zone" aria-label="NWAC forecast zone"></select><button id="fold" type="button" aria-expanded="true">Hide</button></header>
  <div id="views" role="group" aria-label="What to show">
   <button data-view="hazard">Forecast + terrain</button><button data-view="slope">Slope angle</button><button data-view="aspect">Aspect</button><button data-view="trees">Tree cover</button>
  </div>
@@ -84,10 +85,10 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
    <h2>Avalanche problems</h2><div id="problems"></div>
    <h2>Danger</h2><table id="danger"></table>
    <h2>Bottom line</h2><p id="bottom"></p>
-   <p><a href="https://nwac.us/forecasts/avalanche/snoqualmie-pass">Read the full NWAC forecast</a></p>
+   <p><a id="fulllink" href="https://nwac.us/forecasts/avalanche">Read the full NWAC forecast</a></p>
   </div>
   <h2>Map</h2>
-  <select id="places" aria-label="Go to a place"><option value="">Go to a place…</option><option value="-121.4138,47.4235">Snoqualmie Pass</option><option value="-121.4250,47.4480">Alpental Valley and Snoqualmie Mountain</option><option value="-121.4815,47.4176">Granite Mountain</option><option value="-121.4266,47.3724">Mount Catherine</option></select>
+  <select id="places" aria-label="Go to a place"></select>
   <div class="row"><label>Color strength<input id="strength" type="range" min="15" max="90" value="60"></label><button id="tilt" type="button">Flat / 3D</button></div>
   <div id="limits">
    <h2>What this map can’t tell you</h2>

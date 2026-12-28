@@ -1,28 +1,67 @@
 // Avalanche terrain map: loads the NWAC forecast and terrain, shades it, explains a tapped point.
 import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
-const A = window.AVY, Z = A.ZONE, $ = id => document.getElementById(id);
+const A = window.AVY, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = h => (new DOMParser().parseFromString(String(h).replace(/<\/(p|li|div)>|<br\s*\/?>/gi, ' '), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const API = `https://api.avalanche.org/v2/public/product?type=forecast&center_id=NWAC&zone_id=${Z.id}`;
+const NWAC = 'https://api.avalanche.org/v2/public/';
+const OVERVIEW = 10.4;   // zoomed out past this, zones show their danger rating instead of slope colors
+// Places to jump to, [lon, lat]. The first one is where the zone opens.
+const PLACES = {
+  'snoqualmie-pass': [['Snoqualmie Pass', -121.4138, 47.4235], ['Alpental Valley and Snoqualmie Mountain', -121.425, 47.448], ['Granite Mountain', -121.4815, 47.4176], ['Mount Catherine', -121.4266, 47.3724]],
+  'stevens-pass': [['Stevens Pass', -121.0933, 47.745], ['Skyline Lake', -121.0979, 47.7568], ['Lichtenberg Mountain', -121.0909, 47.7879], ['Jim Hill Mountain', -121.0099, 47.7378]],
+  'west-slopes-south': [['Crystal Mountain', -121.48, 46.935], ['Paradise', -121.736, 46.786], ['White Pass', -121.3912, 46.6375], ['Chinook Pass', -121.516, 46.8722]],
+  'west-slopes-central': [['Mount Pilchuck', -121.7979, 48.058], ['Mount Index', -121.5807, 47.7746], ['Glacier Peak', -121.1139, 48.1119]],
+  'west-slopes-north': [['Mt Baker ski area', -121.667, 48.857], ['Artist Point', -121.6926, 48.8464], ['Cascade Pass', -121.059, 48.4676]],
+  'east-slopes-north': [['Washington Pass', -120.6475, 48.5255]],
+  'east-slopes-central': [['Mission Ridge', -120.41, 47.283], ['Blewett Pass', -120.579, 47.3346]],
+  'east-slopes-south': [['Mount Aix', -121.256, 46.795]],
+  'olympics': [['Hurricane Ridge', -123.4985, 47.9693]],
+  'mt-hood': [['Timberline', -121.711, 45.3311], ['Mt Hood Meadows', -121.665, 45.3318]]
+};
+const remember = { get() { try { return localStorage.getItem('avy.zone'); } catch (e) { return null; } }, set(v) { try { localStorage.setItem('avy.zone', v); } catch (e) { } } };
 
-let fc = null, ctx = null, source = '', view = 'hazard', pick = null, rev = 0, loadedAt = 0, map, popup;
+let ZONES = [], Z = null, tileIndex = {}, overview = null;
+let fc = null, ctx = null, source = '', view = 'hazard', pick = null, rev = 0, loadedAt = 0, hadForecast = true, map, popup;
 
 // ---------- forecast ----------
-async function loadForecast() {
-  loadedAt = Date.now(); fc = null; ctx = null;
-  const get = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const usable = f => f && f.today.some(Boolean);
+const get = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); };
+const usable = f => f && f.today.some(Boolean);
+// Returns the forecast for one zone without touching the page, so a slow answer for a zone
+// the person has already left can be dropped.
+async function fetchForecast(z) {
   try {
-    const f = A.normalize(await get(API));
-    if (usable(f)) { fc = f; source = 'live'; }
+    const f = A.normalize(await get(`${NWAC}product?type=forecast&center_id=NWAC&zone_id=${z.id}`, { cache: 'no-store' }));
+    if (usable(f)) return { fc: f, source: 'live' };
   } catch (e) { console.warn('NWAC feed', e); }
-  if (!fc) try {
-    const f = A.normalize(await get(`data/nwac/forecasts/${Z.slug}.json`));
-    if (usable(f)) { fc = f; source = 'saved'; }
+  try {
+    const f = A.normalize(await get(`data/nwac/forecasts/${z.slug}.json`, { cache: 'no-store' }));
+    if (usable(f)) return { fc: f, source: 'saved' };
   } catch (e) { console.warn('saved forecast', e); }
-  if (fc) ctx = A.context(fc, pick); else view = 'slope';
+  return { fc: null, source: '' };
+}
+let asked = 0;
+async function useZone(z) { // -> false if a newer pick overtook this one
+  const mine = ++asked;
+  $('fcstatus').textContent = `Loading the ${z.name} forecast…`; $('fc').hidden = true;
+  const got = await fetchForecast(z);
+  if (mine !== asked) return false;
+  Z = z; fc = got.fc; source = got.source; pick = null; loadedAt = Date.now();
+  ctx = fc ? A.context(fc, null) : null;
+  if (!fc && view === 'hazard') view = 'slope';
+  else if (fc && !hadForecast) view = 'hazard';
+  hadForecast = !!fc;
+  return true;
+}
+// Live band edges and the all-zones danger overview. The page works without either.
+async function loadCenter() {
+  const [c, m] = await Promise.allSettled([get(NWAC + 'avalanche-center/NWAC'), get(NWAC + 'products/map-layer/NWAC', { cache: 'no-store' })]);
+  if (c.status === 'fulfilled') for (const z of c.value.zones || []) {
+    const mine = ZONES.find(q => q.id === z.id), e = A.bandEdges(z.config && z.config.elevation_band_names);
+    if (mine && e) Object.assign(mine, e);
+  }
+  overview = m.status === 'fulfilled' ? Object.fromEntries((m.value.features || []).map(f => [f.id, +f.properties.danger_level || 0])) : {};
 }
 
 // ---------- terrain tiles ----------
@@ -31,7 +70,7 @@ function cached(key, make) {
   let p = cache.get(key);
   if (p) cache.delete(key); else { p = make(); p.catch(() => cache.delete(key)); }
   cache.set(key, p);
-  if (cache.size > 500) cache.delete(cache.keys().next().value);
+  if (cache.size > 260) cache.delete(cache.keys().next().value);
   return p;
 }
 async function pixels(url) {
@@ -46,16 +85,18 @@ const dem = (z, x, y) => cached(`d${z}/${x}/${y}`, async () => {
   for (let i = 0, j = 0; i < 65536; i++, j += 4) e[i] = d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768;
   return e;
 });
-const baked = (x, y) => {
-  const t = Z.tiles;
-  if (x < t.x0 || x > t.x1 || y < t.y0 || y > t.y1) return Promise.resolve(null);
-  return cached(`b${x}/${y}`, () => pixels(`data/terrain/snoqualmie/${t.z}/${x}/${y}.png`));
-};
+// Tree cover and up-angle tiles exist only where NWAC has a zone.
+const hasBaked = (x, y) => (tileIndex[x] || []).some(([a, b]) => y >= a && y <= b);
+const baked = (x, y) => hasBaked(x, y) ? cached(`b${x}/${y}`, () => Promise.all(['trees', 'below'].map(async k => {
+  const d = await pixels(`data/terrain/${k}/${x}/${y}.png`), o = new Uint8Array(65536);
+  for (let i = 0; i < 65536; i++) o[i] = d[i * 4];
+  return o;
+}))) : Promise.resolve(null);
 
 // Slope, aspect, elevation, canopy and up-angle for one z13 or z14 tile.
 const analyse = (z, x, y) => cached(`a${z}/${x}/${y}`, async () => {
   const s = z - 13, [e, l, r, u, d, b] = await Promise.all([dem(z, x, y), dem(z, x - 1, y), dem(z, x + 1, y), dem(z, x, y - 1), dem(z, x, y + 1), baked(x >> s, y >> s)]);
-  const slope = new Float32Array(65536), asp = new Float32Array(65536), canopy = new Uint8Array(65536), up = new Uint8Array(65536);
+  const slope = new Float32Array(65536), asp = new Uint8Array(65536), canopy = new Uint8Array(65536), up = new Uint8Array(65536);
   const ox = (x & ((1 << s) - 1)) * 256, oy = (y & ((1 << s) - 1)) * 256;
   for (let j = 0; j < 256; j++) {
     const k = 1 / (2 * A.metersPerPixel(y + (j + .5) / 256, z));
@@ -64,8 +105,8 @@ const analyse = (z, x, y) => cached(`a${z}/${x}/${y}`, async () => {
       const gx = ((i < 255 ? e[n + 1] : r[j * 256]) - (i ? e[n - 1] : l[j * 256 + 255])) * k;
       const gy = ((j < 255 ? e[n + 256] : d[i]) - (j ? e[n - 256] : u[65280 + i])) * k;
       slope[n] = Math.atan(Math.hypot(gx, gy)) * 57.29578;
-      asp[n] = (Math.atan2(-gx, gy) * 57.29578 + 360) % 360;
-      if (b) { const q = (((oy + j) >> s) * 256 + ((ox + i) >> s)) * 4; canopy[n] = b[q]; up[n] = b[q + 1]; }
+      asp[n] = A.aspectOf(Math.atan2(-gx, gy) * 57.29578);
+      if (b) { const q = ((oy + j) >> s) * 256 + ((ox + i) >> s); canopy[n] = b[0][q]; up[n] = b[1][q]; }
     }
   }
   return { e, slope, asp, canopy, up, known: !!b };
@@ -74,16 +115,17 @@ const analyse = (z, x, y) => cached(`a${z}/${x}/${y}`, async () => {
 function paint(a, n, px, py, out, o) {
   let c, alpha = 255;
   if (view === 'slope') { let i = A.SLOPES.length - 1; while (a.slope[n] < A.SLOPES[i].min) i--; c = A.SLOPES[i].color; }
-  else if (view === 'aspect') { c = A.ASPECT_COLORS[A.aspectOf(a.asp[n])]; if (a.slope[n] < 8) alpha = 0; }
+  else if (view === 'aspect') { c = A.ASPECT_COLORS[a.asp[n]]; if (a.slope[n] < 8) alpha = 0; }
   else if (view === 'trees') { c = [24, 92, 58]; alpha = a.canopy[n] * 2.4; }
   else {
-    const v = A.score(a.slope[n], A.aspectOf(a.asp[n]), A.bandOf(a.e[n] * 3.28084), a.canopy[n], a.up[n], ctx);
+    const v = A.score(a.slope[n], a.asp[n], A.bandOf(a.e[n] * 3.28084, Z), a.canopy[n], a.up[n], ctx);
     c = v & 8 && ((px + py) & 7) < 3 ? A.BELOW.color : A.LEVELS[v & 7].color;
   }
   out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; out[o + 3] = alpha;
 }
 
 async function shadeTile(z, x, y) {
+  const Z0 = Z;
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d'), img = g.createImageData(256, 256);
   // Coarse terrain makes slopes look gentler than they are, so zoomed-out tiles are always
@@ -91,8 +133,8 @@ async function shadeTile(z, x, y) {
   const f = z < 13 ? 1 << (13 - z) : 1, size = 256 / f, jobs = [];
   for (let ty = 0; ty < f; ty++) for (let tx = 0; tx < f; tx++) {
     if (view === 'hazard' || view === 'trees') { // skip pieces outside the baked area
-      const q = z > 13 ? z - 13 : 0, bx = (x * f + tx) >> q, by = (y * f + ty) >> q, t = Z.tiles;
-      if (bx < t.x0 || bx > t.x1 || by < t.y0 || by > t.y1) continue;
+      const q = z > 13 ? z - 13 : 0, bx = (x * f + tx) >> q, by = (y * f + ty) >> q;
+      if (!hasBaked(bx, by)) continue;
     }
     jobs.push(analyse(Math.max(z, 13), x * f + tx, y * f + ty).then(a => {
       for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
@@ -105,7 +147,7 @@ async function shadeTile(z, x, y) {
   g.putImageData(img, 0, 0);
   if (view === 'hazard' || view === 'trees') { // this forecast only covers its own zone
     g.globalCompositeOperation = 'destination-in'; g.beginPath();
-    Z.ring.forEach(([lon, lat], i) => g[i ? 'lineTo' : 'moveTo']((A.lon2x(lon, z) - x) * 256, (A.lat2y(lat, z) - y) * 256));
+    Z0.ring.forEach(([lon, lat], i) => g[i ? 'lineTo' : 'moveTo']((A.lon2x(lon, z) - x) * 256, (A.lat2y(lat, z) - y) * 256));
     g.fill();
   }
   return createImageBitmap(c);
@@ -122,8 +164,10 @@ const css = c => `rgb(${c.join(',')})`;
 const stripes = `repeating-linear-gradient(135deg,${css(A.BELOW.color)} 0 3px,${css(A.LEVELS[0].color)} 3px 8px)`;
 const key = (bg, name, hint) => `<li><i style="background:${bg}"></i><span>${esc(name)}${hint ? `<small>${esc(hint)}</small>` : ''}</span></li>`;
 function legend() {
+  const far = map && map.getZoom() < OVERVIEW;
   const L = A.LEVELS.map(l => key(css(l.color), l.name, l.hint));
-  $('legend').innerHTML = view === 'hazard' ? [L[0], key(stripes, A.BELOW.name, A.BELOW.hint), ...L.slice(1)].join('')
+  $('legend').innerHTML = far ? A.DANGER.slice(1).map((n, i) => key(['#50b848', '#fff200', '#f7941e', '#ed1c24', '#231f20'][i], `${i + 1} ${n}`)).join('') + '<li><span><small class="keep">Highest danger rating in each zone. Tap a zone to open it, or zoom in for slopes.</small></span></li>'
+    : view === 'hazard' ? [L[0], key(stripes, A.BELOW.name, A.BELOW.hint), ...L.slice(1)].join('')
     : view === 'slope' ? A.SLOPES.map(s => key(css(s.color), s.label)).join('')
     : view === 'aspect' ? A.ASPECTS.map((n, i) => key(css(A.ASPECT_COLORS[i]), `${cap(n)}-facing`)).join('')
     : key('rgba(24,92,58,.95)', 'Dense trees') + key('rgba(24,92,58,.4)', 'Scattered trees') + key('transparent', 'Open, or trees under about 16 ft');
@@ -146,12 +190,13 @@ function drawForecast() {
     $('fcstatus').innerHTML = '<b class="warn">No NWAC forecast loaded.</b> Showing slope angle only.';
     $('fc').hidden = true; document.querySelector('[data-view=hazard]').disabled = true; return;
   }
-  $('fc').hidden = false; document.querySelector('[data-view=hazard]').disabled = false;
   const old = fc.expires && Date.parse(fc.expires) < Date.now();
   $('fcstatus').innerHTML = (source === 'saved' ? '<b class="warn">The live NWAC feed didn’t load. This is a saved copy.</b> ' : '') +
     (old ? '<b class="warn">This forecast has expired. Don’t use it for today.</b> ' : '') +
     `${source === 'saved' ? 'Issued' : 'Live from NWAC, issued'} ${esc(time(fc.published))}${fc.expires ? `, good until ${esc(time(fc.expires))}` : ''}`;
-  const feet = ['Below 4,000 ft', '4,000–5,500 ft', 'Above 5,500 ft'];
+  const [m, u] = [Z.middleFt, Z.upperFt].map(n => n.toLocaleString()), feet = [`Below ${m} ft`, `${m}–${u} ft`, `Above ${u} ft`];
+  $('fc').hidden = false; document.querySelector('[data-view=hazard]').disabled = false;
+  $('fulllink').href = `https://nwac.us/forecasts/avalanche/${Z.slug}`;
   $('danger').innerHTML = '<tr><th></th><th>Today</th><th>Tomorrow</th></tr>' + [2, 1, 0].map(b => `<tr><th>${feet[b]}</th>${[fc.today[b], fc.tomorrow[b]].map(d => `<td><i class="d${d}">${d || '–'}</i>${A.DANGER[d]}</td>`).join('')}</tr>`).join('');
   $('bottom').textContent = plain(fc.bottomLine);
   $('problems').innerHTML = (fc.problems.length > 1 ? '<button data-p="null">All problems together</button>' : '') + fc.problems.map((p, i) =>
@@ -167,15 +212,23 @@ function reveal(tries = 6) { // tilted ground doesn't pan pixel for pixel, so ch
   map.once('moveend', () => reveal(tries - 1));
   map.panBy([dx, dy], { duration: still.matches ? 0 : 200 });
 }
+const cover = t => t >= 90 ? 'Over 90%' : t < 10 ? 'Under 10%' : `${t}–${{ 10: 25, 25: 50, 50: 70, 70: 90 }[t]}%`;
+const zoneAt = p => ZONES.find(z => A.inZone(p.lng, p.lat, z));
 async function inspect(lngLat) {
   const { lng, lat } = lngLat, X = A.lon2x(lng, 14), Y = A.lat2y(lat, 14), x = Math.floor(X), y = Math.floor(Y);
+  const from = Z;
   popup = popup || new maplibregl.Popup({ anchor: 'bottom', maxWidth: '300px', focusAfterOpen: false });
   popup.setLngLat(lngLat).setHTML('Checking…').addTo(map);
   let a; try { a = await analyse(14, x, y); } catch (e) { popup.setHTML('Terrain didn’t load here. Try again.'); return; }
+  if (from !== Z) return;
   const n = Math.floor((Y - y) * 256) * 256 + Math.floor((X - x) * 256);
-  const slope = a.slope[n], asp = A.aspectOf(a.asp[n]), ft = a.e[n] * 3.28084, band = A.bandOf(ft), tree = a.canopy[n], up = a.up[n];
-  const facts = `<dl><dt>Slope</dt><dd>${Math.round(slope)}°</dd><dt>Faces</dt><dd>${slope < 5 ? 'Flat' : cap(A.ASPECTS[asp])}</dd><dt>Elevation</dt><dd>${(Math.round(ft / 10) * 10).toLocaleString()} ft</dd>${a.known ? `<dt>Tree cover</dt><dd>${tree}%</dd>` : ''}</dl>`;
-  if (!ctx || !A.inZone(lng, lat)) { popup.setHTML(facts + `<p>${ctx ? 'Outside the Snoqualmie Pass forecast zone, so today’s problems aren’t applied here.' : 'No forecast loaded.'}</p>`); reveal(); return; }
+  const slope = a.slope[n], asp = a.asp[n], ft = a.e[n] * 3.28084, band = A.bandOf(ft, Z), tree = a.canopy[n], up = a.up[n];
+  const facts = `<dl><dt>Slope</dt><dd>${Math.round(slope)}°</dd><dt>Faces</dt><dd>${slope < 5 ? 'Flat' : cap(A.ASPECTS[asp])}</dd><dt>Elevation</dt><dd>${(Math.round(ft / 10) * 10).toLocaleString()} ft</dd>${a.known ? `<dt>Tree cover</dt><dd>${cover(tree)}</dd>` : ''}</dl>`;
+  const at = zoneAt(lngLat);
+  if (at !== Z || !ctx) {
+    popup.setHTML(facts + (at && at !== Z ? `<p>This is in the <b>${esc(at.name)}</b> zone, which has its own forecast.</p><button type="button" data-zone="${esc(at.slug)}">Switch to ${esc(at.name)}</button>`
+      : `<p>${ctx ? 'Outside NWAC’s forecast zones.' : 'No forecast loaded.'}</p>`)); reveal(); return;
+  }
   const v = A.score(slope, asp, band, tree, up, ctx), lv = A.LEVELS[v & 7];
   const hits = fc.problems.filter((p, i) => (pick == null || i === pick) && p.where[band * 8 + asp]);
   const why = [`Danger is <b>${A.DANGER[fc.today[band]]}</b> at this elevation.`];
@@ -187,10 +240,26 @@ async function inspect(lngLat) {
 }
 
 // ---------- map ----------
+const start = z => { const p = (PLACES[z.slug] || [])[0]; return z.slug === 'snoqualmie-pass' ? [-121.425, 47.437] : p ? [p[1], p[2]] : z.ring[0]; };
+const outlines = () => ({ type: 'FeatureCollection', features: ZONES.map(z => ({ type: 'Feature', properties: { on: z === Z, danger: (overview && overview[z.id]) || 0 }, geometry: { type: 'Polygon', coordinates: [z.ring] } })) });
+function showZone() {
+  $('zone').value = Z.slug; document.title = `${Z.name} avalanche terrain map`;
+  $('places').innerHTML = '<option value="">Go to a place…</option>' + (PLACES[Z.slug] || []).map(([n, a, b]) => `<option value="${a},${b}">${esc(n)}</option>`).join('');
+  drawForecast(); repaint();
+  if (map && map.getSource('zones')) map.getSource('zones').setData(outlines());
+}
+async function switchZone(z, move = true) {
+  if (popup) popup.remove();
+  $('zone').value = z.slug;
+  if (!await useZone(z)) return;
+  remember.set(z.slug); history.replaceState(null, '', `?zone=${z.slug}`);
+  $('scroll').scrollTop = 0; showZone();
+  if (move && map) map.jumpTo({ center: start(z), zoom: 12.6 });
+}
 function startMap() {
   map = new maplibregl.Map({
-    container: 'map', center: [-121.425, 47.437], zoom: 12.6, pitch: 55, bearing: -20, minZoom: 10.5, maxZoom: 16.5, maxPitch: 75,
-    maxBounds: [[-122.1, 46.95], [-120.8, 47.8]], attributionControl: { compact: true },
+    container: 'map', center: start(Z), zoom: 12.6, pitch: 55, bearing: -20, minZoom: 6.5, maxZoom: 16.5, maxPitch: 75,
+    maxBounds: [[-126, 44.2], [-118.2, 50]], attributionControl: { compact: true },
     style: {
       version: 8,
       sources: {
@@ -198,14 +267,16 @@ function startMap() {
         dem: { type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 14, attribution: 'Elevation: AWS Terrain Tiles, USGS 3DEP' },
         hill: { type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 14 },
         shade: { type: 'raster', tiles: shadeUrl(), tileSize: 256, minzoom: 11, maxzoom: 14, attribution: 'Tree cover: Meta and World Resources Institute, CC BY 4.0 · Forecast: NWAC' },
-        zone: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [Z.ring] } } }
+        zones: { type: 'geojson', data: outlines() }
       },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': '#dfe4e0' } },
         { id: 'topo', type: 'raster', source: 'topo', paint: { 'raster-saturation': -0.55 } },
         { id: 'hill', type: 'hillshade', source: 'hill', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#1b2a36' } },
-        { id: 'shade', type: 'raster', source: 'shade', paint: { 'raster-opacity': 0.6, 'raster-fade-duration': 0 } },
-        { id: 'zone', type: 'line', source: 'zone', paint: { 'line-color': '#12324a', 'line-width': 2.5, 'line-dasharray': [3, 2] } }
+        { id: 'shade', type: 'raster', source: 'shade', minzoom: OVERVIEW, paint: { 'raster-opacity': 0.6, 'raster-fade-duration': 0 } },
+        { id: 'danger', type: 'fill', source: 'zones', maxzoom: OVERVIEW, paint: { 'fill-color': ['match', ['get', 'danger'], 1, '#50b848', 2, '#fff200', 3, '#f7941e', 4, '#ed1c24', 5, '#231f20', '#aab4bc'], 'fill-opacity': 0.5 } },
+        { id: 'others', type: 'line', source: 'zones', paint: { 'line-color': '#12324a', 'line-width': 1, 'line-opacity': 0.7 } },
+        { id: 'zone', type: 'line', source: 'zones', filter: ['==', ['get', 'on'], true], paint: { 'line-color': '#12324a', 'line-width': 3, 'line-dasharray': [3, 2] } }
       ],
       terrain: { source: 'dem', exaggeration: 1 }
     }
@@ -216,11 +287,18 @@ function startMap() {
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
-  map.on('click', e => inspect(e.lngLat));
+  map.on('click', e => {
+    if (map.getZoom() >= OVERVIEW) { inspect(e.lngLat); return; }
+    const z = zoneAt(e.lngLat); if (z) switchZone(z); // overview: a tap picks the zone
+  });
+  let far = false;
+  map.on('zoom', () => { const f = map.getZoom() < OVERVIEW; if (f !== far) { far = f; if (f && popup) popup.remove(); legend(); } });
   let failed = false;
   map.on('error', e => { console.warn(e.error || e); if (!failed) { failed = true; $('maperr').hidden = false; } });
 }
 
+$('zone').addEventListener('change', e => switchZone(ZONES.find(z => z.slug === e.target.value)));
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-zone]'); if (b) switchZone(ZONES.find(z => z.slug === b.dataset.zone), false); });
 $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { view = b.dataset.view; repaint(); } });
 $('problems').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.p === 'null' ? null : +b.dataset.p; ctx = A.context(fc, pick); view = 'hazard'; repaint(); });
 $('strength').addEventListener('input', e => map && map.setPaintProperty('shade', 'raster-opacity', e.target.value / 100));
@@ -247,7 +325,7 @@ function setSize(s, move = true) {
 }
 $('fold').addEventListener('click', () => setSize(size === 'peek' ? 'half' : 'peek'));
 let drag = null;
-const startDrag = e => { if (!phone.matches || e.button) return; drag = { y: e.clientY, h: panel.offsetHeight, moved: false, t: e.timeStamp, last: e.clientY, v: 0 }; e.currentTarget.setPointerCapture(e.pointerId); };
+const startDrag = e => { if (!phone.matches || e.button || e.target.closest('select')) return; drag = { y: e.clientY, h: panel.offsetHeight, moved: false, t: e.timeStamp, last: e.clientY, v: 0 }; e.currentTarget.setPointerCapture(e.pointerId); };
 const moveDrag = e => {
   if (!drag) return;
   const dy = drag.y - e.clientY; if (Math.abs(dy) > 5) drag.moved = true;
@@ -276,10 +354,18 @@ addEventListener('resize', () => setSize(!phone.matches && size === 'tall' ? 'ha
 
 // A tab left open must not keep showing yesterday's forecast.
 document.addEventListener('visibilitychange', async () => {
-  if (document.hidden || Date.now() - loadedAt < 30 * 60e3) return;
-  pick = null; await loadForecast(); drawForecast(); repaint();
+  if (document.hidden || !Z || Date.now() - loadedAt < 30 * 60e3) return;
+  await loadCenter(); if (await useZone(Z)) showZone();
 });
 
-await loadForecast(); drawForecast(); legend();
+[ZONES, tileIndex] = await Promise.all([get('data/nwac/zones.json'), get('data/terrain/index.json')]);
+$('zone').innerHTML = ZONES.map(z => `<option value="${esc(z.slug)}">${esc(z.name)}</option>`).join('');
+const bySlug = s => ZONES.find(z => z.slug === s);
+Z = bySlug(new URLSearchParams(location.search).get('zone')) || bySlug(remember.get()) || bySlug('snoqualmie-pass');
+const center = loadCenter();
+await useZone(Z);
+await Promise.race([center, new Promise(r => setTimeout(r, 4000))]);
+showZone();
+if (!overview) center.then(showZone); // slow feed: fill in the overview and any changed band edges
 setSize('half', false);
 try { startMap(); } catch (e) { console.error(e); $('map').innerHTML = '<p class="nomap">This map needs WebGL, which isn’t available in this browser.</p>'; }

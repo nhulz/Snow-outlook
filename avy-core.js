@@ -8,21 +8,12 @@
   const BANDS = ['lower', 'middle', 'upper'];
   const DANGER = ['No rating', 'Low', 'Moderate', 'Considerable', 'High', 'Extreme'];
 
-  const ZONE = {
-    id: 3028, name: 'Snoqualmie Pass', slug: 'snoqualmie-pass',
-    // Band edges in feet, from NWAC's zone settings (2,500-4,000 / 4,000-5,500 / 5,500-6,500).
-    // Ground below 2,500 ft is treated as lower and above 6,500 ft as upper.
-    middleFt: 4000, upperFt: 5500,
-    tiles: { z: 13, x0: 1326, x1: 1338, y0: 2862, y1: 2874 },
-    ring: [[-121.491871, 47.285201], [-121.697242, 47.352447], [-121.715375, 47.477409], [-121.549362, 47.548125], [-121.528546, 47.546392], [-121.358039, 47.508084], [-121.259412, 47.447932], [-121.238799, 47.418827], [-121.238499, 47.380062], [-121.242619, 47.350096], [-121.228544, 47.31767], [-121.201951, 47.270318], [-121.205979, 47.24566], [-121.227172, 47.21713], [-121.275345, 47.190253], [-121.491871, 47.285201]]
-  };
-
   const RULES = {
     gentle: 25,       // under this, a slope is unlikely to slide itself
     steep: 30, prime: 35,
-    treesWind: 50,    // % canopy that lowers concern one step for wind slabs
+    treesWind: 50,    // (tree cover is baked in steps of 0/10/25/50/70/90) % canopy that lowers concern one step for wind slabs
     treesOther: 70,   // ... and for every other problem
-    runout: 25,       // up-angle to start terrain that flags ground as below avalanche slopes
+    runout: 25,       // (baked in steps of 0/20/25 by build_terrain.py) up-angle to start terrain that flags ground as below avalanche slopes
     runoutBig: 20     // same, when the danger is High+ or avalanches could be size 3+
   };
 
@@ -42,7 +33,14 @@
   ];
   const ASPECT_COLORS = [[88, 110, 200], [96, 170, 214], [90, 190, 160], [150, 200, 90], [236, 214, 84], [240, 160, 70], [214, 100, 90], [150, 100, 180]];
 
-  const bandOf = ft => ft >= ZONE.upperFt ? 2 : ft >= ZONE.middleFt ? 1 : 0;
+  // Each NWAC zone has its own band edges. Ground below the lower band counts as lower, above the upper as upper.
+  const bandOf = (ft, zone) => ft >= zone.upperFt ? 2 : ft >= zone.middleFt ? 1 : 0;
+  // "Middle Elevations <br>5500-4000ft" -> 4000. Null if NWAC changes the wording.
+  function bandEdges(names) {
+    const lo = b => { const m = /(\d{4,5})\s*-\s*(\d{4,5})/.exec((names && names[b]) || ''); return m ? Math.min(+m[1], +m[2]) : NaN; };
+    const e = { middleFt: lo('middle'), upperFt: lo('upper') };
+    return lo('lower') < e.middleFt && e.middleFt < e.upperFt ? e : null;
+  }
   const aspectOf = deg => Math.round((((deg % 360) + 360) % 360) / 45) % 8;
 
   // avalanche.org product or our saved snapshot -> one shape
@@ -101,13 +99,13 @@
   const lon2x = (lon, z) => (lon + 180) / 360 * 2 ** z;
   const lat2y = (lat, z) => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
   const metersPerPixel = (y, z) => 40075016.686 / 2 ** z / 256 / Math.cosh(Math.PI * (1 - 2 * y / 2 ** z));
-  function inZone(lon, lat) {
-    let hit = false; const r = ZONE.ring;
+  function inZone(lon, lat, zone) {
+    let hit = false; const r = zone.ring;
     for (let i = 0, j = r.length - 1; i < r.length; j = i++)
       if ((r[i][1] > lat) !== (r[j][1] > lat) && lon < (r[j][0] - r[i][0]) * (lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) hit = !hit;
     return hit;
   }
 
-  const api = { ASPECTS, BANDS, DANGER, ZONE, RULES, LEVELS, BELOW, SLOPES, ASPECT_COLORS, bandOf, aspectOf, normalize, whereMask, context, score, lon2x, lat2y, metersPerPixel, inZone };
+  const api = { ASPECTS, BANDS, DANGER, RULES, LEVELS, BELOW, SLOPES, ASPECT_COLORS, bandOf, bandEdges, aspectOf, normalize, whereMask, context, score, lon2x, lat2y, metersPerPixel, inZone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AVY = api;
 })(typeof window !== 'undefined' ? window : globalThis);
