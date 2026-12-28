@@ -31,11 +31,11 @@ select{background:var(--bg);width:100%}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 button:disabled{opacity:.45;cursor:default}
 button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-#views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#views{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#views button{grid-column:span 2;padding:0 4px}#views button:nth-child(-n+2){grid-column:span 3}
 #legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}#legend.two{grid-template-columns:1fr 1fr}
 #legend li{display:flex;gap:10px;line-height:1.25;font-weight:500}#legend small{font-weight:400}
 #legend i,.maplibregl-popup h3 i{flex:none;width:22px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.25)}
-#problems{display:grid;gap:6px}#problems button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 10px}
+#problems{display:grid;gap:6px}#reach{margin:8px 0 0;font-size:14px;color:var(--mut)}#problems button{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 10px}
 #problems small{font-weight:400}#problems b{font-size:16px}
 #problems svg{width:60px;height:60px;flex:none}#problems path{fill:none;stroke:var(--mut);stroke-width:.8}#problems path.on{fill:var(--acc);stroke:var(--bg)}
 #danger{border-collapse:collapse;width:100%;font-size:14px}#danger th{text-align:left;font-weight:500;color:var(--mut)}#danger td,#danger th{padding:4px 4px 4px 0}
@@ -60,7 +60,7 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
  #grab:focus-visible{outline-offset:-4px}
  #panel header{padding:0 14px 8px;touch-action:none}#fold{display:none}
  #back{left:10px;top:calc(10px + env(safe-area-inset-top))}
- #views{grid-template-columns:repeat(4,1fr);padding:0 14px 10px}#views button{padding:0 4px;font-size:13px;line-height:1.1}
+ #views{grid-template-columns:1.2fr 1.2fr 1fr 1fr 1fr;padding:0 14px 10px;gap:5px}#views button,#views button:nth-child(-n+2){grid-column:auto;padding:0 2px;font-size:13px;line-height:1.1}
  #scroll{padding:2px 14px calc(18px + env(safe-area-inset-bottom))}
  #legend small:not(.keep){display:none}#legend{grid-template-columns:1fr 1fr;gap:5px 10px;font-size:13px}
  #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:min(var(--sheet,55dvh),58dvh)}
@@ -76,14 +76,14 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
  <button id="grab" type="button" aria-label="Resize details"></button>
  <header><h1>Avalanche terrain map</h1><select id="zone" aria-label="NWAC forecast zone"></select><button id="fold" type="button" aria-expanded="true">Hide</button></header>
  <div id="views" role="group" aria-label="What to show">
-  <button data-view="hazard">Forecast + terrain</button><button data-view="slope">Slope angle</button><button data-view="aspect">Aspect</button><button data-view="trees">Tree cover</button>
+  <button data-view="hazard">Combined</button><button data-view="overhead">Overhead</button><button data-view="slope">Slope</button><button data-view="aspect">Aspect</button><button data-view="trees">Trees</button>
  </div>
  <div id="scroll">
  <p id="fcstatus" role="status">Loading the NWAC forecast…</p>
  <ul id="legend"></ul>
  <div>
   <div id="fc">
-   <h2>Avalanche problems</h2><div id="problems"></div>
+   <h2>Avalanche problems</h2><div id="problems"></div><p id="reach"></p>
    <h2>Danger</h2><table id="danger"></table>
    <h2>Bottom line</h2><p id="bottom"></p>
    <p><a id="fulllink" href="https://nwac.us/forecasts/avalanche">Read the full NWAC forecast</a></p>
@@ -94,11 +94,11 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
   <div id="limits">
    <h2>What this map can’t tell you</h2>
    <ul>
-    <li><b>Green means gentler, not safe.</b> It’s ground under 25° that isn’t close below steep slopes.</li>
+    <li><b>Green means gentler, not safe.</b> It’s ground under 25° that isn’t below steep slopes.</li>
     <li>Trees only help when they’re dense. If you can ski through them easily, they can slide.</li>
     <li>The colors are rules of thumb applied to a regional forecast, not a reading of any one slope.</li>
     <li>Short rollovers, small cliffs, cornices, creeks and other terrain traps don’t show up. Elevation detail is about 30 ft, and the tree data is a few years old.</li>
-    <li>The “below steep slopes” flag is a simple angle check. Big slides can run farther.</li>
+    <li>Slide paths are estimates traced from the terrain and the avalanche sizes NWAC lists. A bigger slide than forecast can run well past them.</li>
    </ul>
   </div>
  </div>
