@@ -1,0 +1,1601 @@
+{
+ "version": 2,
+ "updated": "2026-12-28",
+ "about": "Tour library for Stevens Pass and Snoqualmie Pass. A starting list to check against NWAC, not a list of safe terrain.",
+ "fields": {
+  "slope_deg": "avg and max along Backtrack's drawn line (max can be a short roll)",
+  "aspects": "8-point compass, from Backtrack's aspect rose where available",
+  "elevation_ft": "top/bottom; 'confirmed: false' means estimated, with the basis given",
+  "unconfirmed": "fields that need checking against a guidebook or your own map"
+ },
+ "nwac_bands_ft": {
+  "snoqualmie-pass": {
+   "lower_below": 4000,
+   "upper_above": 5500,
+   "confirmed": true,
+   "note": "NWAC bands from the avalanche.org feed (read by Nathan's Claude Code session, Dec 28): lower 2,500-4,000 ft, middle 4,000-5,500 ft, upper 5,500-6,500 ft"
+  },
+  "stevens-pass": {
+   "lower_below": 4000,
+   "upper_above": 5500,
+   "confirmed": false,
+   "note": "Stevens bands not found; using Snoqualmie's as a placeholder. Check NWAC's Stevens zone."
+  },
+  "default": {
+   "lower_below": 4000,
+   "upper_above": 5500,
+   "confirmed": false
+  }
+ },
+ "tours": [
+  {
+   "steeper_nearby": "Moonlight Bowl next door averages 30 deg, max 40 deg",
+   "tree_cover": "unconfirmed (Nathan describes the area as in/at treeline)",
+   "treeline": "near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed; check runout toward US 2",
+   "beginner_note": "One of Nathan's own picks. Average angle is moderate but the line hits 37 deg somewhere, so find and avoid that pitch on the map.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "sverdina.com Moonlight trip report (2007)"
+   ],
+   "id": "stevens-moonlight-stormys",
+   "name": "Stormy's (Moonlight)",
+   "area": "Moonlight",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Same as Moonlight Bowl: up Heather Ridge, then east (Turns All Year). Backtrack: Moonlight Approach 1.5 mi, +1,223 ft."
+   },
+   "length_mi": 0.4,
+   "vert_ft": 1045,
+   "elevation_ft": {
+    "top": 5250,
+    "bottom": 4200,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; bottom = top - 1,045 ft loss. Estimate."
+   },
+   "aspects": [
+    "NE",
+    "E"
+   ],
+   "slope_deg": {
+    "avg": 26,
+    "max": 37
+   },
+   "location": {
+    "anchor": null,
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "trailhead only: the bowl is east of Heather Ridge, north of US 2 (Turns All Year reports); exact spot not found"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "open bowl with dense trees on the traverse and small stunted trees in old clearings (Turns All Year 2012)",
+   "treeline": "near treeline (estimate)",
+   "overhead_hazard": "convex rollovers; natural slides there ran several hundred feet in Jan 2010 (Turns All Year)",
+   "terrain_traps": "rollovers; old avalanche debris noted in a 2012 report; reports of whumpfing and shooting cracks there on several occasions",
+   "beginner_note": "Nathan's pick, but Backtrack's line averages 30 deg with a 40 deg max: this is avalanche terrain, not low-angle. Look for the lower-angle edges or treat it as a high-confidence-day objective.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "sverdina.com (2007)",
+    "Turns All Year trip report Dec 29, 2007",
+    "Turns All Year: Jan 15, 2010 Heather Ridge/Moonlight Bowl",
+    "Turns All Year: Jan 14, 2012 Moonlight Bowl to PCT"
+   ],
+   "id": "stevens-moonlight-bowl",
+   "name": "Moonlight Bowl",
+   "area": "Moonlight",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Up Heather Ridge (north of the pass), then traverse east a couple hundred yards below the ridge top to the bowl (Turns All Year 2010, 2012). Backtrack: Moonlight Approach 1.5 mi, +1,223 ft."
+   },
+   "length_mi": 0.5,
+   "vert_ft": 1326,
+   "elevation_ft": {
+    "top": 5250,
+    "bottom": 3920,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; bottom = top - 1,326 ft. Estimate."
+   },
+   "aspects": [
+    "E",
+    "SE"
+   ],
+   "slope_deg": {
+    "avg": 30,
+    "max": 40
+   },
+   "location": {
+    "anchor": null,
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "trailhead only: the bowl is east of Heather Ridge, north of US 2 (Turns All Year reports); exact spot not found"
+   }
+  },
+  {
+   "steeper_nearby": "Lichtenberg terrain above is steeper",
+   "tree_cover": "glades and old forest-road grades (Mountaineers Top 5 beginner tours)",
+   "treeline": "below / near treeline (likely)",
+   "overhead_hazard": "unconfirmed; Lichtenberg slopes above",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Low average angle; one steeper pitch to find on the map.",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "stevens-yodelin-descent-1",
+   "name": "Yodelin Descent 1",
+   "area": "Yodelin",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Yodelin, just east of the Stevens Pass ski area on US 2 (parking fills early per Mountaineers)",
+    "approach": "Approach 2.1 mi, +1,777 ft, or Alternate Approach 0.7 mi, +704 ft (Backtrack)"
+   },
+   "length_mi": 0.5,
+   "vert_ft": 737,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+   },
+   "aspects": [
+    "NW",
+    "N",
+    "NE",
+    "E"
+   ],
+   "slope_deg": {
+    "avg": 18,
+    "max": 32
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "Lichtenberg terrain above is steeper",
+   "tree_cover": "glades and old forest-road grades (Mountaineers Top 5 beginner tours)",
+   "treeline": "below / near treeline (likely)",
+   "overhead_hazard": "unconfirmed; Lichtenberg slopes above",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Lowest max angle in the Stevens list. Backtrack and Mountaineers both call Yodelin novice-friendly and good on higher-danger days.",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "stevens-yodelin-descent-2",
+   "name": "Yodelin Descent 2",
+   "area": "Yodelin",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Yodelin, just east of the Stevens Pass ski area on US 2 (parking fills early per Mountaineers)",
+    "approach": "Approach 2.1 mi, +1,777 ft, or Alternate Approach 0.7 mi, +704 ft (Backtrack)"
+   },
+   "length_mi": 0.6,
+   "vert_ft": 1010,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+   },
+   "aspects": [
+    "NW",
+    "N"
+   ],
+   "slope_deg": {
+    "avg": 20,
+    "max": 27
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "Lichtenberg terrain above is steeper",
+   "tree_cover": "glades and old forest-road grades (Mountaineers Top 5 beginner tours)",
+   "treeline": "below / near treeline (likely)",
+   "overhead_hazard": "unconfirmed; Lichtenberg slopes above",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Moderate, with a 35 deg pitch.",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "stevens-yodelin-descent-3",
+   "name": "Yodelin Descent 3",
+   "area": "Yodelin",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Yodelin, just east of the Stevens Pass ski area on US 2 (parking fills early per Mountaineers)",
+    "approach": "Approach 2.1 mi, +1,777 ft, or Alternate Approach 0.7 mi, +704 ft (Backtrack)"
+   },
+   "length_mi": 0.6,
+   "vert_ft": 1399,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+   },
+   "aspects": [
+    "NW",
+    "N"
+   ],
+   "slope_deg": {
+    "avg": 24,
+    "max": 35
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "Lichtenberg terrain above is steeper",
+   "tree_cover": "glades and old forest-road grades (Mountaineers Top 5 beginner tours)",
+   "treeline": "below / near treeline (likely)",
+   "overhead_hazard": "unconfirmed; Lichtenberg slopes above",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Very low angle, but faces southerly, where the 12/23 weak layer has been most reactive this week.",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "stevens-yodelin-descent-4",
+   "name": "Yodelin Descent 4",
+   "area": "Yodelin",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Yodelin, just east of the Stevens Pass ski area on US 2 (parking fills early per Mountaineers)",
+    "approach": "Approach 2.1 mi, +1,777 ft, or Alternate Approach 0.7 mi, +704 ft (Backtrack)"
+   },
+   "length_mi": 0.5,
+   "vert_ft": 698,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+   },
+   "aspects": [
+    "E",
+    "SE",
+    "S"
+   ],
+   "slope_deg": {
+    "avg": 17,
+    "max": 26
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "Yes: Backtrack's Skyline descents to the highway are 32-37 deg average, S/SW facing",
+   "tree_cover": "mixed: trees on the way up, open slopes on the NW backside then wooded (Mountaineers)",
+   "treeline": "near treeline",
+   "overhead_hazard": "steep south face above the highway is avalanche terrain (NWAC obs 12/24-25 at 4,800 ft S)",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Backtrack calls Skyline excellent for novices. The angles for the NW-side terrain are not on Backtrack; check them on your slope-angle map.",
+   "unconfirmed": [
+    "slope_deg",
+    "aspects"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map",
+    "Mountaineers: Skyline Lake, Skyline Ridge & Tye Peak"
+   ],
+   "id": "stevens-skyline-lake-tye-ridge",
+   "name": "Skyline Lake / Skyline Ridge (novice terrain)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Road switchbacks then through trees to Skyline Lake (5,092 ft); high point 5,476 ft; ~1,200 ft gain, 4 mi RT (Mountaineers)"
+   },
+   "length_mi": null,
+   "vert_ft": 1200,
+   "elevation_ft": {
+    "top": 5476,
+    "bottom": 4061,
+    "confirmed": true,
+    "basis": "Mountaineers route page (lake 5,092 ft, high point 5,476 ft); bottom = pass"
+   },
+   "aspects": [
+    "NW"
+   ],
+   "slope_deg": {
+    "avg": null,
+    "max": null
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "lake is a named point; route runs between the pass and the lake"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "unconfirmed",
+   "treeline": "near / below treeline (estimate)",
+   "overhead_hazard": "steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+   "terrain_traps": "runs out toward US 2 road cuts (unconfirmed)",
+   "beginner_note": "Steep line to the highway. Advanced terrain.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-skyline-far-west",
+   "name": "Skyline Far West (Skyline south side)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Skyline Approach 1.5 mi, +1,312 ft (Backtrack)"
+   },
+   "length_mi": 0.5,
+   "vert_ft": 1406,
+   "elevation_ft": {
+    "top": 5340,
+    "bottom": 3934,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "S"
+   ],
+   "slope_deg": {
+    "avg": 32,
+    "max": 47
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "unconfirmed",
+   "treeline": "near / below treeline (estimate)",
+   "overhead_hazard": "steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+   "terrain_traps": "runs out toward US 2 road cuts (unconfirmed)",
+   "beginner_note": "Steep line to the highway. Advanced terrain.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-skyline-short-n-sweet",
+   "name": "Short 'N Sweet (Skyline south side)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Skyline Approach 1.5 mi, +1,312 ft (Backtrack)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 925,
+   "elevation_ft": {
+    "top": 5340,
+    "bottom": 4415,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "SW",
+    "S"
+   ],
+   "slope_deg": {
+    "avg": 32,
+    "max": 46
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "unconfirmed",
+   "treeline": "near / below treeline (estimate)",
+   "overhead_hazard": "steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+   "terrain_traps": "runs out toward US 2 road cuts (unconfirmed)",
+   "beginner_note": "Steep line to the highway. Advanced terrain.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-skyline-kiddie-pool",
+   "name": "Kiddie Pool (Skyline south side)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Skyline Approach 1.5 mi, +1,312 ft (Backtrack)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 1074,
+   "elevation_ft": {
+    "top": 5340,
+    "bottom": 4266,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "SW",
+    "S"
+   ],
+   "slope_deg": {
+    "avg": 37,
+    "max": 52
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "unconfirmed",
+   "treeline": "near / below treeline (estimate)",
+   "overhead_hazard": "steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+   "terrain_traps": "runs out toward US 2 road cuts (unconfirmed)",
+   "beginner_note": "Steep line to the highway. Advanced terrain.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-skyline-highway-chutes",
+   "name": "Highway Chutes (Skyline south side)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Skyline Approach 1.5 mi, +1,312 ft (Backtrack)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 990,
+   "elevation_ft": {
+    "top": 5340,
+    "bottom": 4350,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "W",
+    "SW"
+   ],
+   "slope_deg": {
+    "avg": 33,
+    "max": 46
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "unconfirmed",
+   "treeline": "near / below treeline (estimate)",
+   "overhead_hazard": "steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+   "terrain_traps": "runs out toward US 2 road cuts (unconfirmed)",
+   "beginner_note": "Steep line to the highway. Advanced terrain.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-skyline-diving-board",
+   "name": "Diving Board (Skyline south side)",
+   "area": "Skyline Ridge",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Stevens Pass ski area lot, north side of US 2 by the substation (Mountaineers Skyline Lake page)",
+    "approach": "Skyline Approach 1.5 mi, +1,312 ft (Backtrack)"
+   },
+   "length_mi": 0.5,
+   "vert_ft": 1491,
+   "elevation_ft": {
+    "top": 5340,
+    "bottom": 3849,
+    "confirmed": false,
+    "basis": "top = pass 4,061 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "SE",
+    "S",
+    "SW"
+   ],
+   "slope_deg": {
+    "avg": 32,
+    "max": 44
+   },
+   "location": {
+    "anchor": {
+     "name": "Skyline Lake",
+     "lat": 47.75684,
+     "lon": -121.09786,
+     "elev_ft": 5105,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Stevens Pass (US 2)",
+     "lat": 47.745,
+     "lon": -121.0933,
+     "elev_ft": 4061,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found"
+   }
+  },
+  {
+   "steeper_nearby": "alpine bowl and ridges",
+   "tree_cover": "open alpine bowl up top (area blurb)",
+   "treeline": "above treeline at the top, down into trees",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Big day with an alpine start. Upper part is above treeline.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-jimhill-main",
+   "name": "Jim Hill",
+   "area": "Jim Hill",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Henry Creek (Backtrack: Henry Creek Approach 2.8 mi, +3,854 ft) or Lanham Lake (2.6 mi, +3,718 ft)",
+    "approach": "Long climb; the area blurb says easy access, moderate angles, alpine bowl"
+   },
+   "length_mi": 0.9,
+   "vert_ft": 1983,
+   "elevation_ft": {
+    "top": 6765,
+    "bottom": 4782,
+    "confirmed": false,
+    "basis": "top = Jim Hill summit 6,765 ft (Wikipedia, matches USGS terrain); bottom = top - Backtrack loss"
+   },
+   "aspects": [
+    "NW",
+    "N",
+    "NE"
+   ],
+   "slope_deg": {
+    "avg": 27,
+    "max": 40
+   },
+   "location": {
+    "anchor": {
+     "name": "Jim Hill Mountain summit",
+     "lat": 47.73778,
+     "lon": -121.00992,
+     "elev_ft": 6765,
+     "source": "Wikipedia; checked against USGS 3DEP"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "alpine bowl and ridges",
+   "tree_cover": "unconfirmed",
+   "treeline": "above treeline at the top, down into trees",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Shorter than the main line, still near 40 deg in spots.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-jimhill-false-summit",
+   "name": "Jim Hill False Summit",
+   "area": "Jim Hill",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Henry Creek (Backtrack: Henry Creek Approach 2.8 mi, +3,854 ft) or Lanham Lake (2.6 mi, +3,718 ft)",
+    "approach": "Long climb; the area blurb says easy access, moderate angles, alpine bowl"
+   },
+   "length_mi": 0.4,
+   "vert_ft": 1028,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "top from Jim Hill summit ~6,765 ft (from memory, unconfirmed)"
+   },
+   "aspects": [
+    "N",
+    "NE"
+   ],
+   "slope_deg": {
+    "avg": 28,
+    "max": 39
+   },
+   "location": {
+    "anchor": {
+     "name": "Jim Hill Mountain summit",
+     "lat": 47.73778,
+     "lon": -121.00992,
+     "elev_ft": 6765,
+     "source": "Wikipedia; checked against USGS 3DEP"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "alpine bowl and ridges",
+   "tree_cover": "glades (from the name)",
+   "treeline": "above treeline at the top, down into trees",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Southerly and steep in places.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-jimhill-south-glades-1",
+   "name": "Jim Hill South Glades 1",
+   "area": "Jim Hill",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "Henry Creek (Backtrack: Henry Creek Approach 2.8 mi, +3,854 ft) or Lanham Lake (2.6 mi, +3,718 ft)",
+    "approach": "Long climb; the area blurb says easy access, moderate angles, alpine bowl"
+   },
+   "length_mi": 1.0,
+   "vert_ft": 2540,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "top from Jim Hill summit ~6,765 ft (from memory, unconfirmed)"
+   },
+   "aspects": [
+    "E",
+    "SE",
+    "S"
+   ],
+   "slope_deg": {
+    "avg": 28,
+    "max": 47
+   },
+   "location": {
+    "anchor": {
+     "name": "Jim Hill Mountain summit",
+     "lat": 47.73778,
+     "lon": -121.00992,
+     "elev_ft": 6765,
+     "source": "Wikipedia; checked against USGS 3DEP"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found"
+   }
+  },
+  {
+   "steeper_nearby": "yes",
+   "tree_cover": "unconfirmed",
+   "treeline": "near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Low average angle but a 51 deg spot somewhere on the line; find it on the map before considering.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-lichtenberg-north-2",
+   "name": "North Lichtenberg 2",
+   "area": "Lichtenberg Mountain",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "via Yodelin (Backtrack: 2.2 mi, +2,372 ft) or the longer Lichtenberg Approach (3.9 mi, +2,810 ft)",
+    "approach": "Backtrack: skiing on all aspects, terrain for all levels"
+   },
+   "length_mi": 1.3,
+   "vert_ft": 1580,
+   "elevation_ft": {
+    "top": 5777,
+    "bottom": 4197,
+    "confirmed": false,
+    "basis": "top = Lichtenberg summit 5,777 ft (USGS); bottom = top - Backtrack loss. Assumes the line starts at the summit."
+   },
+   "aspects": [
+    "NW",
+    "N",
+    "NE",
+    "E"
+   ],
+   "slope_deg": {
+    "avg": 17,
+    "max": 51
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it"
+   }
+  },
+  {
+   "steeper_nearby": "yes",
+   "tree_cover": "unconfirmed",
+   "treeline": "near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Mixed aspects and a steep max.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-lichtenberg-lichtenwasser",
+   "name": "Lichtenwasser Descent",
+   "area": "Lichtenberg Mountain",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "via Yodelin (Backtrack: 2.2 mi, +2,372 ft) or the longer Lichtenberg Approach (3.9 mi, +2,810 ft)",
+    "approach": "Backtrack: skiing on all aspects, terrain for all levels"
+   },
+   "length_mi": 0.6,
+   "vert_ft": 1103,
+   "elevation_ft": {
+    "top": 5777,
+    "bottom": 4674,
+    "confirmed": false,
+    "basis": "top = Lichtenberg summit 5,777 ft (USGS); bottom = top - Backtrack loss. Assumes the line starts at the summit."
+   },
+   "aspects": [
+    "W",
+    "NW",
+    "NE",
+    "E",
+    "SE"
+   ],
+   "slope_deg": {
+    "avg": 28,
+    "max": 48
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it"
+   }
+  },
+  {
+   "steeper_nearby": "yes",
+   "tree_cover": "unconfirmed",
+   "treeline": "near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Southerly; steep max.",
+   "unconfirmed": [
+    "elevation",
+    "tree_cover",
+    "overhead_hazard",
+    "terrain_traps"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Stevens Pass map"
+   ],
+   "id": "stevens-lichtenberg-south-summit-2",
+   "name": "Lichtenberg South Summit 2",
+   "area": "Lichtenberg Mountain",
+   "zone": "stevens-pass",
+   "access": {
+    "trailhead": "via Yodelin (Backtrack: 2.2 mi, +2,372 ft) or the longer Lichtenberg Approach (3.9 mi, +2,810 ft)",
+    "approach": "Backtrack: skiing on all aspects, terrain for all levels"
+   },
+   "length_mi": 0.8,
+   "vert_ft": 2006,
+   "elevation_ft": {
+    "top": 5777,
+    "bottom": 3771,
+    "confirmed": false,
+    "basis": "top = Lichtenberg summit 5,777 ft (USGS); bottom = top - Backtrack loss. Assumes the line starts at the summit."
+   },
+   "aspects": [
+    "S",
+    "SE"
+   ],
+   "slope_deg": {
+    "avg": 27,
+    "max": 41
+   },
+   "location": {
+    "anchor": {
+     "name": "Lichtenberg Mountain summit",
+     "lat": 47.78789,
+     "lon": -121.09093,
+     "elev_ft": 5777,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": null,
+    "track": null,
+    "accuracy": "summit point; descents start at or near it"
+   }
+  },
+  {
+   "steeper_nearby": "Kendall Peak chutes (Kendall Adventure Zone) above and east",
+   "tree_cover": "treed (name; Mountaineers suggests sticking to the Kendall Trees and staying off slopes near the ridge)",
+   "treeline": "below / near treeline (estimate)",
+   "overhead_hazard": "Kendall Peak slopes above (unconfirmed how much)",
+   "terrain_traps": "Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+   "beginner_note": "Classic trees choice. Max 44 deg pitch to locate.",
+   "unconfirmed": [
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "theoutbound.com Kendall Knob",
+    "Mountaineers blog: Snoqualmie backcountry checklist"
+   ],
+   "id": "snoq-kendall-trees",
+   "name": "Kendall Trees",
+   "area": "Kendall Knob",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "PCT trailhead by Commonwealth Campground; lot not plowed, park at Summit West (theoutbound.com)",
+    "approach": "About 2,000 ft of climbing through forest (theoutbound.com)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 694,
+   "elevation_ft": {
+    "top": 5000,
+    "bottom": 4306,
+    "confirmed": false,
+    "basis": "top = pass ~3,000 ft + ~2,000 ft climb; estimate"
+   },
+   "aspects": [
+    "W",
+    "NW",
+    "N"
+   ],
+   "slope_deg": {
+    "avg": 23,
+    "max": 44
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak Lakes",
+     "lat": 47.43221,
+     "lon": -121.38022,
+     "elev_ft": 4436,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)"
+   }
+  },
+  {
+   "steeper_nearby": "Kendall Peak chutes (Kendall Adventure Zone) above and east",
+   "tree_cover": "forested glades (theoutbound.com)",
+   "treeline": "below / near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+   "beginner_note": "Short; north-facing.",
+   "unconfirmed": [
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "theoutbound.com Kendall Knob",
+    "Mountaineers blog: Snoqualmie backcountry checklist"
+   ],
+   "id": "snoq-kendall-knob",
+   "name": "Kendall Knob",
+   "area": "Kendall Knob",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "PCT trailhead by Commonwealth Campground; lot not plowed, park at Summit West (theoutbound.com)",
+    "approach": "About 2,000 ft of climbing through forest (theoutbound.com)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 604,
+   "elevation_ft": {
+    "top": 5000,
+    "bottom": 4396,
+    "confirmed": false,
+    "basis": "top = pass ~3,000 ft + ~2,000 ft climb; estimate"
+   },
+   "aspects": [
+    "NW",
+    "N"
+   ],
+   "slope_deg": {
+    "avg": 25,
+    "max": 40
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak Lakes",
+     "lat": 47.43221,
+     "lon": -121.38022,
+     "elev_ft": 4436,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)"
+   }
+  },
+  {
+   "steeper_nearby": "Kendall Peak chutes (Kendall Adventure Zone) above and east",
+   "tree_cover": "big old trees (Backtrack photos)",
+   "treeline": "below / near treeline (estimate)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+   "beginner_note": "Moderate, treed.",
+   "unconfirmed": [
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "theoutbound.com Kendall Knob",
+    "Mountaineers blog: Snoqualmie backcountry checklist"
+   ],
+   "id": "snoq-kendall-big-trees",
+   "name": "Big Trees (Kendall)",
+   "area": "Kendall Knob",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "PCT trailhead by Commonwealth Campground; lot not plowed, park at Summit West (theoutbound.com)",
+    "approach": "About 2,000 ft of climbing through forest (theoutbound.com)"
+   },
+   "length_mi": 0.4,
+   "vert_ft": 886,
+   "elevation_ft": {
+    "top": 5000,
+    "bottom": 4114,
+    "confirmed": false,
+    "basis": "top = pass ~3,000 ft + ~2,000 ft climb; estimate"
+   },
+   "aspects": [
+    "SW",
+    "W",
+    "NW"
+   ],
+   "slope_deg": {
+    "avg": 26,
+    "max": 38
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak Lakes",
+     "lat": 47.43221,
+     "lon": -121.38022,
+     "elev_ft": 4436,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)"
+   }
+  },
+  {
+   "steeper_nearby": "Kendall Peak chutes (Kendall Adventure Zone) above and east",
+   "tree_cover": "likely an open avalanche path (from the name; unconfirmed)",
+   "treeline": "below / near treeline (estimate)",
+   "overhead_hazard": "it may be a slide path itself: check what is above it",
+   "terrain_traps": "Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+   "beginner_note": "Low angle where Backtrack drew it, but the name suggests a slide path. Check the map before going.",
+   "unconfirmed": [
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "theoutbound.com Kendall Knob",
+    "Mountaineers blog: Snoqualmie backcountry checklist"
+   ],
+   "id": "snoq-kendall-avi-swathe",
+   "name": "Avi Swathe",
+   "area": "Kendall Knob",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "PCT trailhead by Commonwealth Campground; lot not plowed, park at Summit West (theoutbound.com)",
+    "approach": "About 2,000 ft of climbing through forest (theoutbound.com)"
+   },
+   "length_mi": 0.4,
+   "vert_ft": 667,
+   "elevation_ft": {
+    "top": 5000,
+    "bottom": 4333,
+    "confirmed": false,
+    "basis": "top = pass ~3,000 ft + ~2,000 ft climb; estimate"
+   },
+   "aspects": [
+    "W",
+    "SW"
+   ],
+   "slope_deg": {
+    "avg": 17,
+    "max": 32
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak Lakes",
+     "lat": 47.43221,
+     "lon": -121.38022,
+     "elev_ft": 4436,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)"
+   }
+  },
+  {
+   "steeper_nearby": null,
+   "tree_cover": "open chutes (Backtrack photo)",
+   "treeline": "near / above treeline",
+   "overhead_hazard": "cornices and steep chutes",
+   "terrain_traps": "chutes and gullies",
+   "beginner_note": "15 steep chute lines on Backtrack. Advanced terrain; NWAC had people triggering slabs on Kendall Peak 12/27.",
+   "unconfirmed": [
+    "aspects",
+    "slope_deg",
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "NWAC Snoqualmie forecast 188356"
+   ],
+   "id": "snoq-kendall-adventure-zone",
+   "name": "Kendall Peak chutes (Kendall Adventure Zone)",
+   "area": "Kendall Peak",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Summit West / PCT trailhead",
+    "approach": "Kendall Adventure West Approach 1.4 mi, +1,641 ft (Backtrack)"
+   },
+   "length_mi": null,
+   "vert_ft": 1828,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "not recorded"
+   },
+   "aspects": [],
+   "slope_deg": {
+    "avg": null,
+    "max": null
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak summit",
+     "lat": 47.44372,
+     "lon": -121.38509,
+     "elev_ft": 5666,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "area anchor: chutes are on Kendall Peak; exact lines not found"
+   }
+  },
+  {
+   "steeper_nearby": "Kendall Peak chutes",
+   "tree_cover": "unconfirmed",
+   "treeline": "below treeline (likely)",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "A trip report title calls it a high-avalanche-day choice (whereiskylemiller.com). Needs real data: a good one to fill from a guidebook.",
+   "unconfirmed": [
+    "everything except the name"
+   ],
+   "sources": [
+    "whereiskylemiller.com Snoqualmie tour list"
+   ],
+   "id": "snoq-kendall-stumps",
+   "name": "Kendall Stumps",
+   "area": "Kendall",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Summit West area (unconfirmed)",
+    "approach": "unconfirmed"
+   },
+   "length_mi": null,
+   "vert_ft": null,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "not found"
+   },
+   "aspects": [],
+   "slope_deg": {
+    "avg": null,
+    "max": null
+   },
+   "location": {
+    "anchor": {
+     "name": "Kendall Peak Lakes",
+     "lat": 47.43221,
+     "lon": -121.38022,
+     "elev_ft": 4436,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4233,
+     "lon": -121.4108,
+     "elev_ft": 3015,
+     "source": "Wikipedia"
+    },
+    "track": null,
+    "accuracy": "rough area anchor only (Kendall area near the pass); real location not found"
+   }
+  },
+  {
+   "steeper_nearby": "Yes, Alpental valley walls",
+   "tree_cover": "mixed: old-growth trees low, open bowl higher",
+   "treeline": "below / near treeline",
+   "overhead_hazard": "Mountaineers: no way to avoid avalanche terrain in the Alpental Valley; the out track crosses numerous avalanche paths",
+   "terrain_traps": "valley floor runouts, creek",
+   "beginner_note": "Called a short, great intro to Alpental BC, but you're under slide paths on the way in.",
+   "unconfirmed": [
+    "elevation"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "snoq-pineapple-great-scott",
+   "name": "Pineapple Pass / Great Scott Bowl",
+   "area": "Pineapple Pass",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Alpental lot 4 (Mountaineers blog); Alpental lot is 3,100 ft (Mountaineers Source Lake)",
+    "approach": "Pineapple Pass Approach 0.8 mi, +1,504 ft (Backtrack); passes the old-growth Big Trees"
+   },
+   "length_mi": 0.8,
+   "vert_ft": 1498,
+   "elevation_ft": {
+    "top": 4600,
+    "bottom": 3100,
+    "confirmed": false,
+    "basis": "top = Alpental lot 3,100 ft + approach gain; estimate"
+   },
+   "aspects": [
+    "W",
+    "NW",
+    "N",
+    "NE"
+   ],
+   "slope_deg": {
+    "avg": 26,
+    "max": 51
+   },
+   "location": {
+    "anchor": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "track": null,
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found"
+   }
+  },
+  {
+   "steeper_nearby": "Yes: chutes and couloirs all around (Bryant, China, Mongolia)",
+   "tree_cover": "valley floor, mixed",
+   "treeline": "below treeline",
+   "overhead_hazard": "crosses avalanche paths from the steep valley walls (Mountaineers blog)",
+   "terrain_traps": "valley floor runouts",
+   "beginner_note": "Low-angle travel itself, but under big slide paths. Not a high-danger-day tour.",
+   "unconfirmed": [
+    "aspects"
+   ],
+   "sources": [
+    "Mountaineers: Source Lake",
+    "Mountaineers blog: Top 5 Beginner Ski Tours"
+   ],
+   "id": "snoq-source-lake-approach",
+   "name": "Source Lake (tour in the Alpental valley)",
+   "area": "Source Lake",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Alpental lot, 3,100 ft, NW Forest Pass required (Mountaineers)",
+    "approach": "Winter route on the south side of the South Fork Snoqualmie River; 5 mi RT, ~1,000 ft gain (Mountaineers)"
+   },
+   "length_mi": 2.5,
+   "vert_ft": 1000,
+   "elevation_ft": {
+    "top": 4100,
+    "bottom": 3100,
+    "confirmed": true,
+    "basis": "Mountaineers Source Lake page"
+   },
+   "aspects": [],
+   "slope_deg": {
+    "avg": null,
+    "max": null
+   },
+   "location": {
+    "anchor": {
+     "name": "Source Lake",
+     "lat": 47.45555,
+     "lon": -121.45201,
+     "elev_ft": 3753,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "track": null,
+    "accuracy": "named points for the start and the lake"
+   }
+  },
+  {
+   "steeper_nearby": "Yes",
+   "tree_cover": "old-growth trees (name; Mountaineers mentions Big Trees on the Pineapple route)",
+   "treeline": "below treeline",
+   "overhead_hazard": "Alpental valley floor sits under slide paths from the valley walls (Mountaineers blog says the Pineapple out track crosses numerous avalanche paths); how exposed this lap is: unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Short treed lap close to the car.",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map"
+   ],
+   "id": "snoq-source-big-trees",
+   "name": "Big Trees (Source Lake)",
+   "area": "Source Lake",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Alpental lot, 3,100 ft",
+    "approach": "Source Lake Approach 1.1 mi, +491 ft (Backtrack)"
+   },
+   "length_mi": 0.3,
+   "vert_ft": 605,
+   "elevation_ft": {
+    "top": 3700,
+    "bottom": 3100,
+    "confirmed": false,
+    "basis": "bottom = Alpental lot; estimate"
+   },
+   "aspects": [
+    "N",
+    "NE"
+   ],
+   "slope_deg": {
+    "avg": 24,
+    "max": 39
+   },
+   "location": {
+    "anchor": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "track": null,
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found"
+   }
+  },
+  {
+   "steeper_nearby": "Yes",
+   "tree_cover": "treed (name)",
+   "treeline": "below / near treeline",
+   "overhead_hazard": "unconfirmed",
+   "terrain_traps": "unconfirmed",
+   "beginner_note": "Treed but steep on average (33 deg).",
+   "unconfirmed": [
+    "elevation",
+    "overhead_hazard"
+   ],
+   "sources": [
+    "Backtrack public map (backtrackmaps.com explore pages), read 2026-12-28, Snoqualmie Pass map"
+   ],
+   "id": "snoq-source-denny-trees",
+   "name": "Denny Trees",
+   "area": "Source Lake",
+   "zone": "snoqualmie-pass",
+   "access": {
+    "trailhead": "Alpental lot, 3,100 ft",
+    "approach": "unconfirmed"
+   },
+   "length_mi": 0.8,
+   "vert_ft": 1635,
+   "elevation_ft": {
+    "top": null,
+    "bottom": null,
+    "confirmed": false,
+    "basis": "not recorded"
+   },
+   "aspects": [
+    "NE",
+    "W",
+    "SW"
+   ],
+   "slope_deg": {
+    "avg": 33,
+    "max": 47
+   },
+   "location": {
+    "anchor": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "trailhead": {
+     "name": "Alpental ski area",
+     "lat": 47.44317,
+     "lon": -121.42954,
+     "elev_ft": 3474,
+     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+    },
+    "track": null,
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found"
+   }
+  }
+ ],
+ "location_note": "location.anchor is a named point near the tour (summit, lake or ski area), not the route line. track is empty until a GPX line is added."
+}

@@ -1,0 +1,738 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.0933,
+     47.745
+    ]
+   },
+   "properties": {
+    "id": "stevens-moonlight-stormys",
+    "name": "Stormy's (Moonlight)",
+    "area": "Moonlight",
+    "zone": "stevens-pass",
+    "point": "Stevens Pass (US 2)",
+    "point_kind": "trailhead",
+    "accuracy": "trailhead only: the bowl is east of Heather Ridge, north of US 2 (Turns All Year reports); exact spot not found",
+    "aspects": [
+     "NE",
+     "E"
+    ],
+    "slope_avg": 26,
+    "slope_max": 37,
+    "vert_ft": 1045
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.0933,
+     47.745
+    ]
+   },
+   "properties": {
+    "id": "stevens-moonlight-bowl",
+    "name": "Moonlight Bowl",
+    "area": "Moonlight",
+    "zone": "stevens-pass",
+    "point": "Stevens Pass (US 2)",
+    "point_kind": "trailhead",
+    "accuracy": "trailhead only: the bowl is east of Heather Ridge, north of US 2 (Turns All Year reports); exact spot not found",
+    "aspects": [
+     "E",
+     "SE"
+    ],
+    "slope_avg": 30,
+    "slope_max": 40,
+    "vert_ft": 1326
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-yodelin-descent-1",
+    "name": "Yodelin Descent 1",
+    "area": "Yodelin",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "aspects": [
+     "NW",
+     "N",
+     "NE",
+     "E"
+    ],
+    "slope_avg": 18,
+    "slope_max": 32,
+    "vert_ft": 737
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-yodelin-descent-2",
+    "name": "Yodelin Descent 2",
+    "area": "Yodelin",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "aspects": [
+     "NW",
+     "N"
+    ],
+    "slope_avg": 20,
+    "slope_max": 27,
+    "vert_ft": 1010
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-yodelin-descent-3",
+    "name": "Yodelin Descent 3",
+    "area": "Yodelin",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "aspects": [
+     "NW",
+     "N"
+    ],
+    "slope_avg": 24,
+    "slope_max": 35,
+    "vert_ft": 1399
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-yodelin-descent-4",
+    "name": "Yodelin Descent 4",
+    "area": "Yodelin",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "aspects": [
+     "E",
+     "SE",
+     "S"
+    ],
+    "slope_avg": 17,
+    "slope_max": 26,
+    "vert_ft": 698
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-lake-tye-ridge",
+    "name": "Skyline Lake / Skyline Ridge (novice terrain)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "lake is a named point; route runs between the pass and the lake",
+    "aspects": [
+     "NW"
+    ],
+    "slope_avg": null,
+    "slope_max": null,
+    "vert_ft": 1200
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-far-west",
+    "name": "Skyline Far West (Skyline south side)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found",
+    "aspects": [
+     "S"
+    ],
+    "slope_avg": 32,
+    "slope_max": 47,
+    "vert_ft": 1406
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-short-n-sweet",
+    "name": "Short 'N Sweet (Skyline south side)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found",
+    "aspects": [
+     "SW",
+     "S"
+    ],
+    "slope_avg": 32,
+    "slope_max": 46,
+    "vert_ft": 925
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-kiddie-pool",
+    "name": "Kiddie Pool (Skyline south side)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found",
+    "aspects": [
+     "SW",
+     "S"
+    ],
+    "slope_avg": 37,
+    "slope_max": 52,
+    "vert_ft": 1074
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-highway-chutes",
+    "name": "Highway Chutes (Skyline south side)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found",
+    "aspects": [
+     "W",
+     "SW"
+    ],
+    "slope_avg": 33,
+    "slope_max": 46,
+    "vert_ft": 990
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09786,
+     47.75684
+    ]
+   },
+   "properties": {
+    "id": "stevens-skyline-diving-board",
+    "name": "Diving Board (Skyline south side)",
+    "area": "Skyline Ridge",
+    "zone": "stevens-pass",
+    "point": "Skyline Lake",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: these lines drop south from Skyline Ridge toward US 2; exact line not found",
+    "aspects": [
+     "SE",
+     "S",
+     "SW"
+    ],
+    "slope_avg": 32,
+    "slope_max": 44,
+    "vert_ft": 1491
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.00992,
+     47.73778
+    ]
+   },
+   "properties": {
+    "id": "stevens-jimhill-main",
+    "name": "Jim Hill",
+    "area": "Jim Hill",
+    "zone": "stevens-pass",
+    "point": "Jim Hill Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found",
+    "aspects": [
+     "NW",
+     "N",
+     "NE"
+    ],
+    "slope_avg": 27,
+    "slope_max": 40,
+    "vert_ft": 1983
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.00992,
+     47.73778
+    ]
+   },
+   "properties": {
+    "id": "stevens-jimhill-false-summit",
+    "name": "Jim Hill False Summit",
+    "area": "Jim Hill",
+    "zone": "stevens-pass",
+    "point": "Jim Hill Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found",
+    "aspects": [
+     "N",
+     "NE"
+    ],
+    "slope_avg": 28,
+    "slope_max": 39,
+    "vert_ft": 1028
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.00992,
+     47.73778
+    ]
+   },
+   "properties": {
+    "id": "stevens-jimhill-south-glades-1",
+    "name": "Jim Hill South Glades 1",
+    "area": "Jim Hill",
+    "zone": "stevens-pass",
+    "point": "Jim Hill Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it ('Jim Hill' line) or nearby (False Summit, South Glades); Henry Creek trailhead coordinates not found",
+    "aspects": [
+     "E",
+     "SE",
+     "S"
+    ],
+    "slope_avg": 28,
+    "slope_max": 47,
+    "vert_ft": 2540
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-lichtenberg-north-2",
+    "name": "North Lichtenberg 2",
+    "area": "Lichtenberg Mountain",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it",
+    "aspects": [
+     "NW",
+     "N",
+     "NE",
+     "E"
+    ],
+    "slope_avg": 17,
+    "slope_max": 51,
+    "vert_ft": 1580
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-lichtenberg-lichtenwasser",
+    "name": "Lichtenwasser Descent",
+    "area": "Lichtenberg Mountain",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it",
+    "aspects": [
+     "W",
+     "NW",
+     "NE",
+     "E",
+     "SE"
+    ],
+    "slope_avg": 28,
+    "slope_max": 48,
+    "vert_ft": 1103
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.09093,
+     47.78789
+    ]
+   },
+   "properties": {
+    "id": "stevens-lichtenberg-south-summit-2",
+    "name": "Lichtenberg South Summit 2",
+    "area": "Lichtenberg Mountain",
+    "zone": "stevens-pass",
+    "point": "Lichtenberg Mountain summit",
+    "point_kind": "anchor",
+    "accuracy": "summit point; descents start at or near it",
+    "aspects": [
+     "S",
+     "SE"
+    ],
+    "slope_avg": 27,
+    "slope_max": 41,
+    "vert_ft": 2006
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38022,
+     47.43221
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-trees",
+    "name": "Kendall Trees",
+    "area": "Kendall Knob",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak Lakes",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)",
+    "aspects": [
+     "W",
+     "NW",
+     "N"
+    ],
+    "slope_avg": 23,
+    "slope_max": 44,
+    "vert_ft": 694
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38022,
+     47.43221
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-knob",
+    "name": "Kendall Knob",
+    "area": "Kendall Knob",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak Lakes",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)",
+    "aspects": [
+     "NW",
+     "N"
+    ],
+    "slope_avg": 25,
+    "slope_max": 40,
+    "vert_ft": 604
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38022,
+     47.43221
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-big-trees",
+    "name": "Big Trees (Kendall)",
+    "area": "Kendall Knob",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak Lakes",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)",
+    "aspects": [
+     "SW",
+     "W",
+     "NW"
+    ],
+    "slope_avg": 26,
+    "slope_max": 38,
+    "vert_ft": 886
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38022,
+     47.43221
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-avi-swathe",
+    "name": "Avi Swathe",
+    "area": "Kendall Knob",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak Lakes",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Kendall Knob trees sit by the Kendall Peak Lakes; trailhead is the PCT lot near the pass (approximate)",
+    "aspects": [
+     "W",
+     "SW"
+    ],
+    "slope_avg": 17,
+    "slope_max": 32,
+    "vert_ft": 667
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38509,
+     47.44372
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-adventure-zone",
+    "name": "Kendall Peak chutes (Kendall Adventure Zone)",
+    "area": "Kendall Peak",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak summit",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: chutes are on Kendall Peak; exact lines not found",
+    "aspects": [],
+    "slope_avg": null,
+    "slope_max": null,
+    "vert_ft": 1828
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.38022,
+     47.43221
+    ]
+   },
+   "properties": {
+    "id": "snoq-kendall-stumps",
+    "name": "Kendall Stumps",
+    "area": "Kendall",
+    "zone": "snoqualmie-pass",
+    "point": "Kendall Peak Lakes",
+    "point_kind": "anchor",
+    "accuracy": "rough area anchor only (Kendall area near the pass); real location not found",
+    "aspects": [],
+    "slope_avg": null,
+    "slope_max": null,
+    "vert_ft": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.42954,
+     47.44317
+    ]
+   },
+   "properties": {
+    "id": "snoq-pineapple-great-scott",
+    "name": "Pineapple Pass / Great Scott Bowl",
+    "area": "Pineapple Pass",
+    "zone": "snoqualmie-pass",
+    "point": "Alpental ski area",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found",
+    "aspects": [
+     "W",
+     "NW",
+     "N",
+     "NE"
+    ],
+    "slope_avg": 26,
+    "slope_max": 51,
+    "vert_ft": 1498
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.45201,
+     47.45555
+    ]
+   },
+   "properties": {
+    "id": "snoq-source-lake-approach",
+    "name": "Source Lake (tour in the Alpental valley)",
+    "area": "Source Lake",
+    "zone": "snoqualmie-pass",
+    "point": "Source Lake",
+    "point_kind": "anchor",
+    "accuracy": "named points for the start and the lake",
+    "aspects": [],
+    "slope_avg": null,
+    "slope_max": null,
+    "vert_ft": 1000
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.42954,
+     47.44317
+    ]
+   },
+   "properties": {
+    "id": "snoq-source-big-trees",
+    "name": "Big Trees (Source Lake)",
+    "area": "Source Lake",
+    "zone": "snoqualmie-pass",
+    "point": "Alpental ski area",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found",
+    "aspects": [
+     "N",
+     "NE"
+    ],
+    "slope_avg": 24,
+    "slope_max": 39,
+    "vert_ft": 605
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.42954,
+     47.44317
+    ]
+   },
+   "properties": {
+    "id": "snoq-source-denny-trees",
+    "name": "Denny Trees",
+    "area": "Source Lake",
+    "zone": "snoqualmie-pass",
+    "point": "Alpental ski area",
+    "point_kind": "anchor",
+    "accuracy": "area anchor: Alpental lot; Pineapple Pass lies south of the upper lot (theoutbound.com); exact lines not found",
+    "aspects": [
+     "NE",
+     "W",
+     "SW"
+    ],
+    "slope_avg": 33,
+    "slope_max": 47,
+    "vert_ft": 1635
+   }
+  }
+ ]
+}
