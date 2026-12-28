@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascades snow, live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fa,#0b151d);--ink:light-dark(#0e1a24,#e7edf2);--mut:light-dark(#596976,#93a3b1);
+--line:light-dark(#d6dee5,#22313d);--band:light-dark(#12324a,#0a1f2e);--acc:#f26a1b;
+--s1:light-dark(#dcebf7,#173049);--s2:light-dark(#a9cdec,#22507c);--s3:light-dark(#5d9bd6,#2f6fb0);--s4:light-dark(#1f5fa8,#6fb0f0);
+--s4ink:light-dark(#fff,#08131c);--s3ink:light-dark(#fff,#eef6ff);
+--rain:light-dark(#d5dbe0,#2a3640);--rainink:light-dark(#46535d,#b5c2cc);--bare:light-dark(#cfd5da,#33414c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+header{background:var(--band);color:#f2f7fb;padding:20px 0 22px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#status{font-size:14px;color:#a9c0d2;margin-top:6px}
+#refresh{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+#refresh:disabled{opacity:.6}
+#refresh:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#storms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:rgba(255,255,255,.14);margin-top:16px;border-radius:10px;overflow:hidden}
+#storms div{background:var(--band);padding:12px 14px}
+#storms b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;color:#fff}
+#storms span{font-size:14px;color:#c4d4e1}
+section{padding:24px 0 4px}
+.lede{color:var(--mut);margin:0 0 12px;max-width:72ch;font-size:15px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%}
+#grid{min-width:1040px;font-size:14px}
+#grid th,#grid td{padding:0;border-bottom:1px solid var(--line)}
+#grid thead th{font-weight:600;font-size:12px;color:var(--mut);text-align:center;padding:6px 2px;line-height:1.2}
+#grid tbody th{text-align:left;padding:6px 8px 6px 0;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
+#grid tbody th button{font:600 15px Barlow,sans-serif;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:32px}
+#grid tr.sel th button{text-decoration-color:var(--acc)}
+#grid tbody th small{display:block;color:var(--mut);font-size:12px}
+.c{height:46px;margin:3px 2px;border-radius:6px;display:grid;place-content:center;font-weight:600;font-size:14px;text-align:center;line-height:1.1}
+.c small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.a1{background:var(--s1)}.a2{background:var(--s2)}.a3{background:var(--s3);color:var(--s3ink)}.a4{background:var(--s4);color:var(--s4ink)}
+.m{background:repeating-linear-gradient(135deg,var(--s2) 0 7px,var(--rain) 7px 14px)}
+.r{background:var(--rain);color:var(--rainink)}
+.d{color:var(--mut);font-weight:400}
+.c.mod{font-style:italic}
+#detail{min-width:720px;font-size:14px}
+#detail th,#detail td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}
+#detail thead th{color:var(--mut);font-weight:600;font-size:12px}
+#detail tbody th{text-align:left;white-space:nowrap;font-weight:600}
+#detail .lvc{min-width:150px;text-align:left}
+.lv{font-weight:600;font-size:13px;display:block;margin-bottom:3px}
+.bar{height:9px;border-radius:5px;background:var(--bare);overflow:hidden;display:flex;justify-content:flex-end}
+.bar i{display:block;height:100%;background:var(--s3)}
+#dtext{max-width:72ch;font-size:15px}
+#dtext p{margin:0 0 8px}
+.note{font-size:13px;color:var(--mut)}
+footer{margin-top:28px;background:var(--band);color:#c9d8e4;padding:20px 0 28px;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Cascades snow, live</h1><div id="status">Loading forecasts…</div></div>
+   <button id="refresh" type="button">Refresh</button>
+  </div>
+  <div id="storms"></div>
+ </div>
+</header>
+<main class="wrap">
+ <section>
+  <h2>Next 7 days, day and night</h2>
+  <p class="lede">Inches of new snow in each 12-hour block (6 AM to 6 PM, 6 PM to 6 AM). The big number is the NWS forecast; italic means NWS has no amount yet and it's the middle of the weather models. The small range is lowest to highest model. Striped is a rain–snow mix, grey is rain. Tap a name for details.</p>
+  <div class="scroll"><table id="grid"></table></div>
+ </section>
+ <section id="detailsec">
+  <h2 id="dname"></h2>
+  <p class="lede" id="dlinks"></p>
+  <div class="scroll"><table id="detail"></table></div>
+  <p class="note">Snow level comes from NWS; a * means NWS had none for that block, so it's the models' freezing level minus 1,000 ft. The blue part of the bar is the share of the mountain getting snow.</p>
+  <h2 style="margin-top:18px">What the forecasters say</h2>
+  <div id="dtext"></div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <p>Data: National Weather Service (api.weather.gov) and weather models through Open-Meteo (ECMWF, GFS, Canadian, ICON, HRRR). For snow level and avalanche danger, NWAC's forecasters are the best word: nwac.us.</p>
+ </div>
+</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

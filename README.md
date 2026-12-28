@@ -1,2 +1,28 @@
 # Snow-outlook
 Tracking snowfall and backcountry conditions in the PNW
+
+## Live outlook page
+`index.html` (with `core.js` and `app.js`) pulls fresh forecasts in your browser each time you open it or press Refresh. It's served by GitHub Pages from the root of `main`.
+
+- **NWS forecast grids** for each spot (snowfall, precipitation, snow level), plus the text forecast for the spot you pick.
+- **Five weather models** through Open-Meteo: ECMWF, GFS, Canadian GEM, ICON and HRRR (HRRR only covers about two days).
+- Both are free and need no key. The last pull is saved in the browser, so it still shows if a feed is down.
+
+How to read it:
+- Rows are spots, columns are 12-hour blocks (day 6 AM to 6 PM, night 6 PM to 6 AM), Pacific time, for 7 days.
+- The big number is the NWS forecast. Italic means NWS had nothing there and the number is the middle of the models.
+- The small range is the spread across models. A wide range means low confidence.
+- "rain" means the snow level is above that spot's elevation.
+- Tap a spot name for its block-by-block table and the NWS text forecast.
+
+To change spots, edit `SPOTS` at the top of `core.js` (name, latitude, longitude, and the elevation in feet to forecast for). To run it locally, open `index.html` in a browser.
+
+## NWAC avalanche data
+`data/nwac/` holds a snapshot of Northwest Avalanche Center forecasts and the observations they cite. See `data/nwac/README.md`.
+
+Quick lookups:
+```
+python3 scripts/query_nwac.py --summary
+python3 scripts/query_nwac.py snoqualmie
+python3 scripts/query_nwac.py --obs stevens pass --since 2026-12-24
+```
