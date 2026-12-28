@@ -40,3 +40,14 @@ python3 scripts/query_nwac.py --summary
 python3 scripts/query_nwac.py snoqualmie
 python3 scripts/query_nwac.py --obs stevens pass --since 2026-12-24
 ```
+
+## Tour library
+`data/tours/` holds 28 Stevens Pass and Snoqualmie Pass tours (slope angles, aspects, elevations,
+tree cover, hazards, sources) and `tours.geojson` with one point per tour. `scripts/sort_tours.py`
+sorts them against the saved NWAC forecasts: it first rules out the terrain with the most obvious
+risk, then lists the factors in play and ways to manage them for the rest. See
+`data/tours/README.md`.
+```
+python3 scripts/sort_tours.py --wind stevens-pass=E,SW --wind snoqualmie-pass=S,SE,E \
+  --reactive stevens-pass=S,SE,SW --json data/tours/sort_YYYY-MM-DD.json
+```
