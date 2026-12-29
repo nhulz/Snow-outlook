@@ -24,6 +24,7 @@ To change spots, edit `SPOTS` at the top of `core.js` (name, latitude, longitude
 - The map fills the screen with the details floating over it. On a phone, drag the details sheet (or tap its handle) to make it small, medium with a square of map above, or tall. On a computer, use Hide / Show.
 - **It's a planning aid, not a safety rating.** Green means gentler ground, not safe ground.
 - **Slide paths** are traced downhill in the browser from slopes over 30° that match the day's problems. They run farther when NWAC lists bigger avalanches or danger is High, and fade with distance. Less likely problems are drawn a grade fainter. If `data/tours/sort_<date>.json` was made for the same forecast, its winds mark which wind slab slopes are most loaded. It's a screening estimate: real slides can run farther. Tune it with `RULES.reach`.
+- Stevens and Snoqualmie also show pins for the tour library, with each tour's details in the panel. See `data/tours/README.md` for when tours count as sorted.
 - The rules (slope cutoffs, how much trees count, how far slides might run) are in `RULES` and `score()` in `avy-core.js`.
 - The forecast comes from the avalanche.org API each time the page opens. If that fails it shows the copy in `data/nwac/forecasts/`, marked as saved.
 - Elevation loads live from the AWS open terrain tiles. Tree cover and a general "below any steep slope" check are baked into `data/terrain/` by `scripts/build_terrain.py`, stored in steps to keep the files small.

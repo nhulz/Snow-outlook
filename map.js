@@ -23,6 +23,7 @@ const PLACES = {
 const remember = { get() { try { return localStorage.getItem('avy.zone'); } catch (e) { return null; } }, set(v) { try { localStorage.setItem('avy.zone', v); } catch (e) { } } };
 
 let ZONES = [], Z = null, tileIndex = {}, overview = null;
+let tours = null, sorted = null, pins = [];
 let winds = null, workers = [], jobs = new Map(), jobId = 0;
 let fc = null, ctx = null, source = '', view = 'hazard', pick = null, rev = 0, loadedAt = 0, hadForecast = true, map, popup;
 
@@ -42,16 +43,30 @@ async function fetchForecast(z) {
   } catch (e) { console.warn('saved forecast', e); }
   return { fc: null, source: '' };
 }
-// Wind directions come from the daily tour sort, where someone read them out of the forecast.
+// The daily tour sort: each tour's group, plus the winds someone read out of the forecast.
 // Used only when that sort was made for exactly the forecast on screen.
-async function readWinds(z, f) {
+async function readSort(z, f) {
   if (!f.id || !f.expires) return null;
   const day = new Date(f.expires).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
   try {
-    const s = await get(`data/tours/sort_${day}.json`, { cache: 'no-store' }), w = (s.winds || {})[z.slug];
-    if (!w || !s.results.some(r => r.zone === z.slug && r.forecast_product === f.id)) return null;
-    return w.filter(d => A.COMPASS.includes(d));
+    const s = await get(`data/tours/sort_${day}.json`, { cache: 'no-store' });
+    const mine = s.results.filter(r => r.zone === z.slug && r.forecast_product === f.id);
+    if (!mine.length) return null;
+    return { winds: ((s.winds || {})[z.slug] || []).filter(d => A.COMPASS.includes(d)), tours: Object.fromEntries(mine.map(r => [r.id, r])) };
   } catch (e) { return null; }
+}
+// Tours grouped by map point, because several share one approximate location.
+async function loadTours() {
+  try {
+    const [lib, geo] = await Promise.all([get('data/tours/tours.json'), get('data/tours/tours.geojson')]);
+    const info = Object.fromEntries(lib.tours.map(t => [t.id, t])), at = {};
+    for (const f of geo.features) {
+      const t = info[f.properties.id], k = f.geometry.coordinates.join(); if (!t) continue;
+      (at[k] = at[k] || { key: k, lngLat: f.geometry.coordinates, zone: t.zone, name: f.properties.point, trailhead: f.properties.point_kind === 'trailhead', notes: new Set(), tours: [] }).tours.push(t);
+      if (f.properties.accuracy) at[k].notes.add(f.properties.accuracy);
+    }
+    tours = Object.values(at);
+  } catch (e) { console.warn('tours', e); tours = []; }
 }
 let asked = 0;
 async function useZone(z) { // -> false if a newer pick overtook this one
@@ -59,9 +74,9 @@ async function useZone(z) { // -> false if a newer pick overtook this one
   $('fcstatus').textContent = `Loading the ${z.name} forecast…`; $('fc').hidden = true;
   const got = await fetchForecast(z);
   if (mine !== asked) return false;
-  const w = got.fc ? await readWinds(z, got.fc) : null;
+  const day = got.fc ? await readSort(z, got.fc) : null;
   if (mine !== asked) return false;
-  Z = z; winds = w; fc = got.fc; source = got.source; pick = null; loadedAt = Date.now();
+  Z = z; sorted = day && day.tours; winds = day && day.winds; fc = got.fc; source = got.source; pick = null; loadedAt = Date.now();
   ctx = fc ? A.context(fc, null, winds) : null;
   if (!fc && (view === 'hazard' || view === 'overhead')) view = 'slope';
   else if (fc && !hadForecast) view = 'hazard';
@@ -260,6 +275,50 @@ function drawForecast() {
     `<button data-p="${fc.problems.length > 1 ? i : 'null'}">${rose(p.where)}<span><b>${esc(p.name)}</b><small>${esc(cap(p.likelihood))}, size ${esc(p.size.join('–'))}</small></span></button>`).join('') || '<p>No avalanche problems listed.</p>';
 }
 
+// ---------- tours ----------
+const GROUPS = { 'worth a look': ['look', 'Worth a look'], 'ruled out': ['out', 'Ruled out today'], 'needs data': ['data', 'Needs data'] };
+const vague = v => !v || /^unconfirmed/i.test(v);
+function tourCard(t) {
+  const s = sorted && sorted[t.id], g = s && GROUPS[s.group], d = t.slope_deg || {}, e = t.elevation_ft || {}, ul = a => `<ul>${a.map(x => `<li>${esc(cap(x))}</li>`).join('')}</ul>`;
+  const line = [(t.aspects || []).join('-') || 'Aspect unknown', d.avg != null ? `avg ${d.avg}°, max ${d.max}°` : 'slope angle unknown'].join(' · ');
+  const about = [t.length_mi && `${t.length_mi} mi`, t.vert_ft && `${t.vert_ft.toLocaleString()} ft vertical`,
+    e.top != null && e.bottom != null && `${e.bottom.toLocaleString()}–${e.top.toLocaleString()} ft${e.confirmed ? '' : ' (estimate)'}`].filter(Boolean).join(', ');
+  const terrain = [['Trees', t.tree_cover], ['Overhead', t.overhead_hazard], ['Terrain traps', t.terrain_traps], ['Steeper nearby', t.steeper_nearby]].filter(([, v]) => !vague(v)).map(([k, v]) => `${k}: ${v}`);
+  return `<details class="tour"><summary><span><b>${esc(t.name)}</b><small>${esc(line)}</small></span>${g ? `<em class="${g[0]}">${g[1]}</em>` : ''}</summary>` +
+    (s ? `<h4>In play</h4>${ul(s.factors)}<h4>Ways to manage</h4>${ul(s.manage)}` : `${fc ? `<h4>Today’s forecast here</h4>${ul(A.tourFacts(t, fc, Z))}` : ''}${terrain.length ? `<h4>Terrain</h4>${ul(terrain)}` : ''}`) +
+    `${about ? `<p>${esc(about)}</p>` : ''}${t.beginner_note ? `<p>${esc(t.beginner_note)}</p>` : ''}${(t.unconfirmed || []).length ? `<p class="mut">Still to confirm: ${esc(t.unconfirmed.join(', ').replace(/_/g, ' '))}.</p>` : ''}</details>`;
+}
+function drawTours() {
+  pins.forEach(p => p.remove()); pins = [];
+  const here = (tours || []).filter(p => p.zone === Z.slug);
+  $('tours').hidden = !here.length; if (!here.length) return;
+  $('tourstatus').innerHTML = sorted ? 'Sorted for the forecast shown above. Every one still has risk to weigh.' : '<b>Not sorted for this forecast yet.</b> Each tour shows how the forecast lines up with it.';
+  $('tourlist').innerHTML = here.map(p => `<details class="place" data-key="${p.key}"><summary><b>${esc(p.name)}</b><small>${p.tours.length} ${p.tours.length > 1 ? 'tours' : 'tour'}</small></summary>
+    <button type="button" data-goto="${p.key}">Show on map</button>${p.tours.map(tourCard).join('')}<p class="mut">Pin is approximate: ${esc([...p.notes].join('; '))}.</p></details>`).join('');
+  if (!map || !$('showtours').checked) return;
+  for (const p of here) {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'pin'; el.textContent = p.tours.length;
+    el.setAttribute('aria-label', `${p.name}: ${p.tours.length} ${p.tours.length > 1 ? 'tours' : 'tour'}`); el.title = p.name;
+    el.addEventListener('click', e => { e.stopPropagation(); openPlace(p.key); });
+    pins.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.lngLat).addTo(map));
+  }
+  showPins();
+}
+const showPins = () => { const far = map.getZoom() < OVERVIEW; pins.forEach(p => { p.getElement().hidden = far; }); };
+function openPlace(key) {
+  if (popup) popup.remove();
+  if (size === 'peek') setSize('half');
+  document.querySelectorAll('.place').forEach(d => { d.open = d.dataset.key === key; });
+  const d = document.querySelector(`.place[data-key="${key}"]`);
+  $('scroll').scrollTo({ top: d.offsetTop - $('scroll').offsetTop - 6, behavior: still.matches ? 'auto' : 'smooth' });
+}
+$('tourlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]'); if (!b) return;
+  if (size === 'tall') setSize('half', false);
+  map.easeTo({ center: b.dataset.goto.split(',').map(Number), zoom: Math.max(map.getZoom(), 13), padding: pad(), duration: still.matches ? 0 : 600 });
+});
+$('showtours').addEventListener('change', drawTours);
+
 // ---------- tap a point ----------
 function reveal(tries = 6) { // tilted ground doesn't pan pixel for pixel, so check again after moving
   const r = popup && popup.getElement() && popup.getElement().getBoundingClientRect(); if (!r) return;
@@ -307,7 +366,7 @@ const outlines = () => ({ type: 'FeatureCollection', features: ZONES.map(z => ({
 function showZone() {
   $('zone').value = Z.slug; document.title = `${Z.name} avalanche terrain map`;
   $('places').innerHTML = '<option value="">Go to a place…</option>' + (PLACES[Z.slug] || []).map(([n, a, b]) => `<option value="${a},${b}">${esc(n)}</option>`).join('');
-  drawForecast(); repaint();
+  drawForecast(); drawTours(); repaint();
   if (map && map.getSource('zones')) map.getSource('zones').setData(outlines());
 }
 async function switchZone(z, move = true) {
@@ -354,7 +413,7 @@ function startMap() {
     const z = zoneAt(e.lngLat); if (z) switchZone(z); // overview: a tap picks the zone
   });
   let far = false;
-  map.on('zoom', () => { const f = map.getZoom() < OVERVIEW; if (f !== far) { far = f; if (f && popup) popup.remove(); legend(); } });
+  map.on('zoom', () => { const f = map.getZoom() < OVERVIEW; if (f !== far) { far = f; if (f && popup) popup.remove(); legend(); showPins(); } });
   let failed = false;
   map.on('error', e => { console.warn(e.error || e); if (!failed) { failed = true; $('maperr').hidden = false; } });
 }
@@ -424,10 +483,10 @@ document.addEventListener('visibilitychange', async () => {
 $('zone').innerHTML = ZONES.map(z => `<option value="${esc(z.slug)}">${esc(z.name)}</option>`).join('');
 const bySlug = s => ZONES.find(z => z.slug === s);
 Z = bySlug(new URLSearchParams(location.search).get('zone')) || bySlug(remember.get()) || bySlug('snoqualmie-pass');
-const center = loadCenter();
-await useZone(Z);
+const center = loadCenter(), lib = loadTours();
+await Promise.all([useZone(Z), lib]);
 await Promise.race([center, new Promise(r => setTimeout(r, 4000))]);
 showZone();
 if (!overview) center.then(showZone); // slow feed: fill in the overview and any changed band edges
 setSize('half', false);
-try { startMap(); } catch (e) { console.error(e); $('map').innerHTML = '<p class="nomap">This map needs WebGL, which isn’t available in this browser.</p>'; }
+try { startMap(); drawTours(); } catch (e) { console.error(e); $('map').innerHTML = '<p class="nomap">This map needs WebGL, which isn’t available in this browser.</p>'; }

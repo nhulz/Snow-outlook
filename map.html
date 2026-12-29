@@ -42,6 +42,16 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 #danger i{display:inline-grid;place-content:center;width:22px;height:22px;border-radius:5px;margin-right:6px;font:700 13px Barlow,sans-serif;background:#ccd3d9;color:#111}
 #danger .d1{background:#50b848}#danger .d2{background:#fff200}#danger .d3{background:#f7941e}#danger .d4{background:#ed1c24;color:#fff}#danger .d5{background:#231f20;color:#fff}
 .row{display:flex;gap:8px;align-items:center;margin-top:10px}.row label{flex:1;font-size:14px}.row input{width:100%;accent-color:var(--acc)}
+h4{margin:10px 0 2px;font-size:14px}.mut{color:var(--mut);font-size:13px}
+.check{display:flex;gap:8px;align-items:center;min-height:40px;font-size:14px}.check input{width:20px;height:20px;accent-color:var(--acc)}
+.place{border:1px solid var(--line);border-radius:10px;margin-bottom:7px;padding:0 12px}.place[open]{padding-bottom:8px}
+#tours summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:46px;padding:5px 0}#tours summary::-webkit-details-marker{display:none}
+#tours summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 0}#tours [open]>summary::after{transform:rotate(225deg);margin-top:4px}
+#tours summary>:first-child{flex:1}#tours summary:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-radius:6px}
+.tour{border-top:1px solid var(--line);font-size:14px}.tour:first-of-type{margin-top:8px}.tour ul{margin:0 0 6px;padding-left:18px}.tour li{margin-bottom:3px}
+.tour em{flex:none;font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.tour .look{border-color:light-dark(#1f5fa8,#6fb0f0);color:light-dark(#1f5fa8,#8cc2f7)}.tour .out{background:light-dark(#46535d,#b5c2cc);color:var(--bg);border-color:transparent}.tour .data{border-style:dashed;color:var(--mut)}
+.pin{min-height:0;width:34px;height:34px;padding:0;border:2px solid #fff;border-radius:50% 50% 50% 4px;background:#12324a;color:#fff;font-size:15px;box-shadow:0 1px 5px rgba(0,0,0,.45)}.pin[hidden]{display:none}
 #limits{border-top:1px solid var(--line);margin-top:20px}
 #limits ul{margin:0 0 8px;padding-left:18px}#limits li{margin-bottom:5px}
 #maperr{position:absolute;z-index:2;right:60px;top:14px;background:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px}
@@ -87,6 +97,11 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
    <h2>Danger</h2><table id="danger"></table>
    <h2>Bottom line</h2><p id="bottom"></p>
    <p><a id="fulllink" href="https://nwac.us/forecasts/avalanche">Read the full NWAC forecast</a></p>
+  </div>
+  <div id="tours" hidden>
+   <h2>Tours</h2><p id="tourstatus"></p>
+   <label class="check"><input id="showtours" type="checkbox" checked> Show pins on the map</label>
+   <div id="tourlist"></div>
   </div>
   <h2>Map</h2>
   <select id="places" aria-label="Go to a place"></select>

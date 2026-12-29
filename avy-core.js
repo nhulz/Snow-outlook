@@ -176,6 +176,26 @@
     return r;
   }
 
+  // How today's forecast lines up with a tour's aspects and elevation range. Plain facts, no verdict.
+  function tourFacts(t, fc, zone) {
+    const e = t.elevation_ft || {}, top = e.top != null ? e.top : e.bottom, bot = e.bottom != null ? e.bottom : e.top;
+    const known = top != null, bands = known ? [0, 1, 2].filter(b => b >= bandOf(bot, zone) && b <= bandOf(top, zone)) : [0, 1, 2];
+    const ft = [`below ${zone.middleFt.toLocaleString('en-US')} ft`, `${zone.middleFt.toLocaleString('en-US')}–${zone.upperFt.toLocaleString('en-US')} ft`, `above ${zone.upperFt.toLocaleString('en-US')} ft`];
+    const out = [], asp = (t.aspects || []).map(a => COMPASS.indexOf(a)).filter(i => i >= 0);
+    if (known) { const b = bands.reduce((a, x) => fc.today[x] > fc.today[a] ? x : a, bands[0]); out.push(`Danger up to ${DANGER[fc.today[b]]} (${ft[b]})`); }
+    else out.push('Elevation not known, so check it against the danger ratings');
+    if (!asp.length) out.push('Aspects not known, so today’s problems can’t be matched');
+    else {
+      const n = out.length;
+      for (const p of fc.problems) {
+        const a = asp.filter(i => bands.some(b => p.where[b * 8 + i])), b = bands.filter(b => a.some(i => p.where[b * 8 + i]));
+        if (a.length) out.push(`${p.name} (${p.likelihood}, size ${p.size.join('–')}) is listed on its ${a.map(i => COMPASS[i]).join(', ')} slopes${known ? `, ${b.map(x => ft[x]).join(' and ')}` : ''}`);
+      }
+      if (out.length === n) out.push('No listed problem on its aspects and elevation');
+    }
+    return out;
+  }
+
   const lon2x = (lon, z) => (lon + 180) / 360 * 2 ** z;
   const lat2y = (lat, z) => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
   const metersPerPixel = (y, z) => 40075016.686 / 2 ** z / 256 / Math.cosh(Math.PI * (1 - 2 * y / 2 ** z));
@@ -186,6 +206,6 @@
     return hit;
   }
 
-  const api = { ASPECTS, BANDS, DANGER, RULES, LEVELS, OVER, FAR, COMPASS, SLOPES, ASPECT_COLORS, bandOf, bandEdges, aspectOf, normalize, whereMask, context, score, overhead, lon2x, lat2y, metersPerPixel, inZone };
+  const api = { ASPECTS, BANDS, DANGER, RULES, LEVELS, OVER, FAR, COMPASS, SLOPES, ASPECT_COLORS, bandOf, bandEdges, aspectOf, normalize, whereMask, context, score, overhead, tourFacts, lon2x, lat2y, metersPerPixel, inZone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AVY = api;
 })(typeof window !== 'undefined' ? window : globalThis);

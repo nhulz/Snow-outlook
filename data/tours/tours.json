@@ -16,10 +16,10 @@
    "note": "NWAC bands from the avalanche.org feed (read by Nathan's Claude Code session, Dec 28): lower 2,500-4,000 ft, middle 4,000-5,500 ft, upper 5,500-6,500 ft"
   },
   "stevens-pass": {
-   "lower_below": 4000,
-   "upper_above": 5500,
-   "confirmed": false,
-   "note": "Stevens bands not found; using Snoqualmie's as a placeholder. Check NWAC's Stevens zone."
+   "lower_below": 5000,
+   "upper_above": 6000,
+   "confirmed": true,
+   "note": "NWAC bands from the avalanche.org feed, Dec 28: lower 3,000-5,000 ft, middle 5,000-6,000 ft, upper 6,000-7,000 ft"
   },
   "default": {
    "lower_below": 4000,

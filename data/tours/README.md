@@ -36,6 +36,13 @@ Ridge, north of US 2, but no coordinates were found). Yodelin uses the Lichtenbe
 area anchor. Real lines need GPX tracks (Backtrack's app, your own GPS, or guidebook maps);
 drop them in and they can be added as `track`.
 
+## On the map
+`map.html` shows a pin for each place and lists its tours in the panel. A tour's group and ways to
+manage appear only when `sort_<date>.json` was made for the forecast on screen (same
+`forecast_product`; the date is the Pacific day the forecast expires). On other days the map says
+the tours aren't sorted and shows only how the live forecast lines up with each tour's aspects and
+elevation. So: refresh `data/nwac/forecasts/`, run the sort, and commit the new file to bring groups back.
+
 ## How the sort works (deliberately simple and visible)
 Model entry (Stormy's, Dec 28):
 - In play: possible storm slab on NE-E in the middle band; NE downwind of the SW wind; a 37 deg max pitch; tree cover unconfirmed.
@@ -58,7 +65,7 @@ What counts toward "ruled out":
   theoutbound.com (Kendall Knob), trip reports (sverdina.com Moonlight 2007, Turns All Year
   Moonlight Bowl Dec 2007), whereiskylemiller.com (Kendall Stumps mention).
 - Most elevations are estimates (`confirmed: false`, basis given). NWAC band edges in `tours.json`: Snoqualmie lower 2,500–4,000, middle 4,000–5,500,
-  upper 5,500–6,500 ft (from the avalanche.org feed). Stevens bands not found yet; Snoqualmie's are used as a placeholder.
+  upper 5,500–6,500 ft (from the avalanche.org feed). Stevens lower 3,000–5,000, middle 5,000–6,000, upper 6,000–7,000 ft (same feed).
 
 ## Gaps to fill (guidebooks are ideal for these)
 - Absolute elevations for nearly every line, and Yodelin's trailhead elevation.

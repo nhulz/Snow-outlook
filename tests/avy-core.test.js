@@ -77,3 +77,14 @@ test('every zone has a saved forecast, sane bands and baked terrain', () => {
     for (const [lon, lat] of z.ring) { const x = Math.floor(A.lon2x(lon, 13)), y = Math.floor(A.lat2y(lat, 13)); assert.ok((idx[x] || []).some(([a, b]) => y >= a && y <= b), `${z.slug} ${x}/${y}`); }
   }
 });
+test('tour facts match aspects and elevation, and say when data is missing', () => {
+  const z = zone('snoqualmie-pass'), f = fc([{ ...wind, location: ['north middle', 'north upper', 'west upper'] }]), T = (aspects, bottom, top) => A.tourFacts({ aspects, elevation_ft: { bottom, top } }, f, z);
+  assert.deepEqual(T(['N', 'W'], 4100, 5000), ['Danger up to Moderate (4,000–5,500 ft)', 'Wind Slab (likely, size 1–2) is listed on its N slopes, 4,000–5,500 ft']);
+  assert.match(T(['W'], 5000, 6000)[1], /W slopes, above 5,500 ft$/); assert.match(T(['S'], 3000, 6000)[1], /^No listed problem/);
+  assert.match(T([], 3000, 4500)[1], /Aspects not known/); assert.match(T(['N'], null, null)[0], /Elevation not known/);
+});
+test('tour library uses the same bands as NWAC and every tour has a map point in its zone', () => {
+  const lib = require('../data/tours/tours.json'), geo = JSON.parse(require('fs').readFileSync(__dirname + '/../data/tours/tours.geojson'));
+  for (const s of ['stevens-pass', 'snoqualmie-pass']) assert.deepEqual([lib.nwac_bands_ft[s].lower_below, lib.nwac_bands_ft[s].upper_above], [zone(s).middleFt, zone(s).upperFt]);
+  for (const t of lib.tours) { const g = geo.features.find(x => x.properties.id === t.id); assert.ok(g && A.inZone(...g.geometry.coordinates, zone(t.zone)), t.id); }
+});
