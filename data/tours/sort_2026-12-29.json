@@ -1,0 +1,601 @@
+{
+ "winds": {
+  "stevens-pass": [
+   "E",
+   "SE",
+   "SW"
+  ],
+  "snoqualmie-pass": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "reactive": {},
+ "notes": {
+  "stevens-pass": [
+   "On Dec 28 an observer saw a large natural avalanche on Lichtenberg Mtn."
+  ],
+  "snoqualmie-pass": [
+   "On Dec 28 there were natural avalanches in the Alpental Valley. One crossed ski tracks from the day before."
+  ]
+ },
+ "results": [
+  {
+   "id": "snoq-kendall-trees",
+   "zone": "snoqualmie-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on W-NW-N in the middle band",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "a 44 deg max pitch (averages 23)",
+    "overhead: Kendall Peak slopes above (unconfirmed how much)",
+    "terrain traps: Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 44 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-kendall-knob",
+   "zone": "snoqualmie-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on NW-N in the middle band",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "a 40 deg max pitch (averages 25)",
+    "terrain traps: Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 40 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-kendall-big-trees",
+   "zone": "snoqualmie-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on SW-W-NW in the middle band",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "a 38 deg max pitch (averages 26)",
+    "terrain traps: Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 38 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-kendall-avi-swathe",
+   "zone": "snoqualmie-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on W-SW in the middle band",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "open slopes (likely an open avalanche path (from the name; unconfirmed))",
+    "under slide paths: it may be a slide path itself: check what is above it",
+    "terrain traps: Commonwealth Creek on the north descent (theoutbound.com); open creeks and holes this season (NWAC 12/26)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "keep it low-angle: stay off steeper side slopes",
+    "cross runouts one at a time and quickly; don't stop or regroup under them",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 6,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-kendall-adventure-zone",
+   "zone": "snoqualmie-pass",
+   "group": "needs data",
+   "factors": [
+    "no slope angle or aspect data yet"
+   ],
+   "manage": [
+    "fill from a guidebook or your slope-angle map"
+   ],
+   "worry": null,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-kendall-stumps",
+   "zone": "snoqualmie-pass",
+   "group": "needs data",
+   "factors": [
+    "no slope angle or aspect data yet"
+   ],
+   "manage": [
+    "fill from a guidebook or your slope-angle map"
+   ],
+   "worry": null,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-pineapple-great-scott",
+   "zone": "snoqualmie-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on W-NW-N-NE in the middle band",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "a 51 deg max pitch (averages 26)",
+    "open slopes (mixed: old-growth trees low, open bowl higher)",
+    "under slide paths: Mountaineers: no way to avoid avalanche terrain in the Alpental Valley; the out track crosses numerous avalanche paths",
+    "terrain traps: valley floor runouts, creek",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 51 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "cross runouts one at a time and quickly; don't stop or regroup under them",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 8,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-source-lake-approach",
+   "zone": "snoqualmie-pass",
+   "group": "needs data",
+   "factors": [
+    "no slope angle or aspect data yet"
+   ],
+   "manage": [
+    "fill from a guidebook or your slope-angle map"
+   ],
+   "worry": null,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-source-big-trees",
+   "zone": "snoqualmie-pass",
+   "group": "worth a look",
+   "factors": [
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "a 39 deg max pitch (averages 24)",
+    "under slide paths: Alpental valley floor sits under slide paths from the valley walls (Mountaineers blog says the Pineapple out track crosses numerous avalanche paths); how exposed this lap is: unconfirmed",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 39 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "cross runouts one at a time and quickly; don't stop or regroup under them",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "snoq-source-denny-trees",
+   "zone": "snoqualmie-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on NE-W-SW in the upper/middle band",
+    "elevation unknown; Considerable up high",
+    "shifting winds have loaded slopes on any aspect (possible wind slab near the top)",
+    "averages 33 deg (max 47): avalanche terrain on its own",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "confirm the elevation against NWAC's bands",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 6,
+   "forecast_product": 188426,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-moonlight-stormys",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on NE-E in the middle band",
+    "NE is downwind of the SW wind (possible wind slab near the top)",
+    "a 37 deg max pitch (averages 26)",
+    "tree cover unconfirmed (may have open patches)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 37 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-moonlight-bowl",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on E-SE in the middle band",
+    "averages 30 deg (max 40): avalanche terrain on its own",
+    "open slopes (open bowl with dense trees on the traverse and small stunted trees in old clearings (Turns All Year 2012))",
+    "overhead: convex rollovers; natural slides there ran several hundred feet in Jan 2010 (Turns All Year)",
+    "terrain traps: rollovers; old avalanche debris noted in a 2012 report; reports of whumpfing and shooting cracks there on several occasions",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-yodelin-descent-1",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "NW is downwind of the SE wind; NE is downwind of the SW wind (possible wind slab near the top)"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "keep it low-angle: stay off steeper side slopes",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 0,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-yodelin-descent-2",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "NW is downwind of the SE wind (possible wind slab near the top)"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "keep it low-angle: stay off steeper side slopes",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 0,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-yodelin-descent-3",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on NW-N in the middle band",
+    "NW is downwind of the SE wind (possible wind slab near the top)",
+    "a 35 deg max pitch (averages 24)"
+   ],
+   "manage": [
+    "stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 35 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-yodelin-descent-4",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on E-SE-S in the upper/middle band",
+    "elevation unknown; Considerable up high",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "confirm the elevation against NWAC's bands",
+    "keep it low-angle: stay off steeper side slopes",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 2,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-lake-tye-ridge",
+   "zone": "stevens-pass",
+   "group": "needs data",
+   "factors": [
+    "no slope angle or aspect data yet"
+   ],
+   "manage": [
+    "fill from a guidebook or your slope-angle map"
+   ],
+   "worry": null,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-far-west",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on S in the middle band",
+    "averages 32 deg (max 47): avalanche terrain on its own",
+    "tree cover unconfirmed (may have open patches)",
+    "overhead: steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+    "terrain traps: runs out toward US 2 road cuts (unconfirmed)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-short-n-sweet",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on SW-S in the middle band",
+    "averages 32 deg (max 46): avalanche terrain on its own",
+    "tree cover unconfirmed (may have open patches)",
+    "overhead: steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+    "terrain traps: runs out toward US 2 road cuts (unconfirmed)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-kiddie-pool",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on SW-S in the middle band",
+    "averages 37 deg (max 52): avalanche terrain on its own",
+    "tree cover unconfirmed (may have open patches)",
+    "overhead: steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+    "terrain traps: runs out toward US 2 road cuts (unconfirmed)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-highway-chutes",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on W-SW in the middle band",
+    "W is downwind of the E wind (possible wind slab near the top)",
+    "averages 33 deg (max 46): avalanche terrain on its own",
+    "tree cover unconfirmed (may have open patches)",
+    "overhead: steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+    "terrain traps: runs out toward US 2 road cuts (unconfirmed)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 7,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-skyline-diving-board",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on SE-S-SW in the middle band",
+    "averages 32 deg (max 44): avalanche terrain on its own",
+    "tree cover unconfirmed (may have open patches)",
+    "overhead: steep open slopes; NWAC saw natural slabs on S aspects near Skyline Lake 12/24-25",
+    "terrain traps: runs out toward US 2 road cuts (unconfirmed)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "don't linger in gullies, creeks or runouts",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 5,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-jimhill-main",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on NW-N-NE in the upper/middle band",
+    "reaches the upper band, rated Considerable",
+    "NW is downwind of the SE wind; NE is downwind of the SW wind (possible wind slab near the top)",
+    "a 40 deg max pitch (averages 27)",
+    "open slopes (open alpine bowl up top (area blurb))",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "keep below the upper band or turn around before it",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 40 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 7,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-jimhill-false-summit",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on N-NE in the upper/middle band",
+    "elevation unknown; Considerable up high",
+    "NE is downwind of the SW wind (possible wind slab near the top)",
+    "a 39 deg max pitch (averages 28)",
+    "tree cover unconfirmed (may have open patches)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "confirm the elevation against NWAC's bands",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 39 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 6,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-jimhill-south-glades-1",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on E-SE-S in the upper/middle band",
+    "elevation unknown; Considerable up high",
+    "a 47 deg max pitch (averages 28)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "stay in the trees",
+    "confirm the elevation against NWAC's bands",
+    "find the 47 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 3,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-lichtenberg-north-2",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on NW-N-NE-E in the middle band",
+    "NW is downwind of the SE wind; NE is downwind of the SW wind (possible wind slab near the top)",
+    "a 51 deg max pitch (averages 17)",
+    "tree cover unconfirmed (may have open patches)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 51 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 6,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-lichtenberg-lichtenwasser",
+   "zone": "stevens-pass",
+   "group": "ruled out",
+   "factors": [
+    "wind slab likely (size 1-2) on W-NW-NE-E-SE in the middle band",
+    "W is downwind of the E wind; NW is downwind of the SE wind; NE is downwind of the SW wind (possible wind slab near the top)",
+    "a 48 deg max pitch (averages 28)",
+    "tree cover unconfirmed (may have open patches)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls",
+    "find the 48 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 6,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  },
+  {
+   "id": "stevens-lichtenberg-south-summit-2",
+   "zone": "stevens-pass",
+   "group": "worth a look",
+   "factors": [
+    "wind slab likely (size 1-2) on S-SE in the middle band",
+    "a 41 deg max pitch (averages 27)",
+    "tree cover unconfirmed (may have open patches)",
+    "elevation is an estimate"
+   ],
+   "manage": [
+    "check on your map whether you can stay in the trees",
+    "find the 41 deg pitch on your map; go around it or ski it one at a time",
+    "keep to the lower-angle lines",
+    "use small test slopes and hand pits"
+   ],
+   "worry": 4,
+   "forecast_product": 188440,
+   "forecast_expires": "2026-12-30T02:00:00Z"
+  }
+ ]
+}

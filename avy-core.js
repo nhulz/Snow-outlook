@@ -176,6 +176,59 @@
     return r;
   }
 
+  // The tour sort. Same rules as classify() in scripts/sort_tours.py; a test compares the two.
+  // winds = null means nobody has read them for this forecast, so any aspect may be loaded.
+  function classify(t, fc, zone, winds, reactive) {
+    const sd = t.slope_deg || {}, avg = sd.avg, mx = sd.max, asp = t.aspects || [], factors = [], manage = [];
+    if (avg == null || !asp.length) return { group: 'needs data', factors: ['no slope angle or aspect data yet'], manage: ['fill from a guidebook or your slope-angle map'], worry: null };
+    const known = v => v && !/^unconfirmed/i.test(v), tc = (t.tree_cover || '').toLowerCase();
+    const treed = !tc.startsWith('unconfirmed') && !tc.includes('open bowl') && /treed|trees|glade|forest|old-growth/.test(tc);
+    const e = t.elevation_ft || {}, top = e.top != null ? e.top : e.bottom, bot = e.bottom != null ? e.bottom : e.top;
+    const bands = top == null ? null : [top > zone.upperFt && 2, top > zone.middleFt && bot < zone.upperFt && 1, bot < zone.middleFt && 0].filter(b => b !== false);
+    let worry = 0;
+    for (const p of fc.problems) {
+      const on = [2, 1, 0].filter(b => p.where.slice(b * 8, b * 8 + 8).some(Boolean) && (!bands || bands.includes(b)));
+      if (on.length && asp.some(a => [0, 1, 2].some(b => p.where[b * 8 + COMPASS.indexOf(a)]))) {
+        worry += /^(possible|unlikely)$/.test(p.likelihood) ? 1 : 2;
+        factors.push(`${p.name.toLowerCase()} ${p.likelihood} (size ${p.size.join('-')}) on ${asp.join('-')} in the ${on.map(b => BANDS[b]).join('/')} band`);
+      }
+    }
+    const hi = (bands || [2]).filter(b => fc.today[b] >= 3);
+    if (hi.length) {
+      worry += 1; const n = BANDS[hi[0]], d = DANGER[fc.today[hi[0]]];
+      factors.push(bands ? `reaches the ${n} band, rated ${d}` : `elevation unknown; ${d} up high`);
+      manage.push(bands ? `keep below the ${n} band or turn around before it` : "confirm the elevation against NWAC's bands");
+    }
+    const from = {}; (winds || COMPASS).forEach(d => { from[COMPASS[(COMPASS.indexOf(d) + 4) % 8]] = d; });
+    const lee = asp.filter(a => from[a]);
+    if (lee.length) {
+      if (lee.length / asp.length >= .5) worry += treed ? 1 : 2;
+      factors.push(!winds ? 'wind directions not read yet, so any aspect may be loaded'
+        : (Object.keys(from).length === 8 ? 'shifting winds have loaded slopes on any aspect' : lee.map(a => `${a} is downwind of the ${from[a]} wind`).join('; ')) + ' (possible wind slab near the top)');
+      manage.push('check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls');
+    }
+    const re = COMPASS.filter(a => asp.includes(a) && (reactive || []).includes(a));
+    if (re.length && re.length / asp.length >= .5) {
+      worry += 2; factors.push(`faces ${re.join('-')}, where NWAC says the buried weak layer is most reactive`);
+      manage.push('hand pits or a small test slope on that aspect before committing');
+    }
+    if (avg >= 30) { worry += 3; factors.push(`averages ${avg} deg (max ${mx}): avalanche terrain on its own`); }
+    else if (mx != null && mx >= 35) {
+      worry += mx >= 40 && !treed ? 2 : 1; factors.push(`a ${mx} deg max pitch (averages ${avg})`);
+      manage.push(`find the ${mx} deg pitch on your map; go around it or ski it one at a time`, 'keep to the lower-angle lines');
+    } else manage.push('keep it low-angle: stay off steeper side slopes');
+    if (treed) { worry -= 1; manage.unshift('stay in the trees'); }
+    else if (known(t.tree_cover)) factors.push(`open slopes (${t.tree_cover})`);
+    else { factors.push('tree cover unconfirmed (may have open patches)'); manage.unshift('check on your map whether you can stay in the trees'); }
+    const oh = t.overhead_hazard || '';
+    if (/avalanche path|slide path/i.test(oh)) { worry += 2; factors.push('under slide paths: ' + oh); manage.push("cross runouts one at a time and quickly; don't stop or regroup under them"); }
+    else if (known(oh)) factors.push('overhead: ' + oh);
+    if (known(t.terrain_traps)) { factors.push('terrain traps: ' + t.terrain_traps); manage.push("don't linger in gullies, creeks or runouts"); }
+    if (!e.confirmed) factors.push('elevation is an estimate');
+    if (fc.problems.some(p => /^(storm|wind)/i.test(p.name))) manage.push("use small test slopes and hand pits");
+    return { group: avg >= 30 || worry >= 5 ? 'ruled out' : 'worth a look', factors, manage: [...new Set(manage)], worry };
+  }
+
   // How today's forecast lines up with a tour's aspects and elevation range. Plain facts, no verdict.
   function tourFacts(t, fc, zone) {
     const e = t.elevation_ft || {}, top = e.top != null ? e.top : e.bottom, bot = e.bottom != null ? e.bottom : e.top;
@@ -206,6 +259,6 @@
     return hit;
   }
 
-  const api = { ASPECTS, BANDS, DANGER, RULES, LEVELS, OVER, FAR, COMPASS, SLOPES, ASPECT_COLORS, bandOf, bandEdges, aspectOf, normalize, whereMask, context, score, overhead, tourFacts, lon2x, lat2y, metersPerPixel, inZone };
+  const api = { ASPECTS, BANDS, DANGER, RULES, LEVELS, OVER, FAR, COMPASS, SLOPES, ASPECT_COLORS, bandOf, bandEdges, aspectOf, normalize, whereMask, context, score, overhead, tourFacts, classify, lon2x, lat2y, metersPerPixel, inZone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AVY = api;
 })(typeof window !== 'undefined' ? window : globalThis);

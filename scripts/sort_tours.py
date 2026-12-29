@@ -8,7 +8,11 @@ Usage:
 
   --wind      wind directions blowing today (where the wind comes FROM), read from the NWAC text
               and NWS outlook, e.g. --wind stevens-pass=E,SW --wind snoqualmie-pass=S,SE,E
+              List all eight when NWAC says slabs could be on any aspect.
   --reactive  aspects NWAC says are extra reactive right now, e.g. --reactive stevens-pass=S,SE,SW
+
+  --note      something NWAC reported that you should see above the list,
+              e.g. --note "stevens-pass=Dec 28: large natural avalanche on Lichtenberg Mtn"
 
 First pass rules out the terrain with the most obvious risk today. For everything else it lists
 the factors in play and ways to manage them, not a safe/unsafe verdict: there is always risk.
@@ -60,12 +64,12 @@ def treed(t):
 def is_known(v): return v and not str(v).lower().startswith('unconfirmed')
 
 def classify(t, fc, cfg, wind, reactive):
-    """Returns (group, factors, manage). group: 'ruled out', 'worth a look' or 'needs data'."""
+    """Returns (group, factors, manage, worry). Keep in step with classify() in avy-core.js. group: 'ruled out', 'worth a look' or 'needs data'."""
     factors, manage, worry = [], [], 0
     sd = t.get('slope_deg') or {}; avg, mx = sd.get('avg'), sd.get('max')
     asp = set(t.get('aspects') or [])
     if avg is None or not asp:
-        return 'needs data', ['no slope angle or aspect data yet'], ['fill from a guidebook or your slope-angle map']
+        return 'needs data', ['no slope angle or aspect data yet'], ['fill from a guidebook or your slope-angle map'], None
     bands = bands_for(t, cfg); danger = fc['danger']['current']
     is_treed = treed(t)
     # problems vs aspect/elevation
@@ -87,7 +91,7 @@ def classify(t, fc, cfg, wind, reactive):
     if lee_hit:
         frac = len(lee_hit) / len(asp)
         worry += (2 if not is_treed else 1) if frac >= 0.5 else 0
-        factors.append('; '.join(f"{a} is downwind of the {lee[a]} wind" for a in lee_hit) + " (possible wind slab near the top)")
+        factors.append("shifting winds have loaded slopes on any aspect (possible wind slab near the top)" if len(lee) == 8 else '; '.join(f"{a} is downwind of the {lee[a]} wind" for a in lee_hit) + " (possible wind slab near the top)")
         manage.append("check for drifts, stiff wind-packed snow and shooting cracks near the top and on rolls")
     re = sorted(asp & set(reactive.get(t['zone'], [])), key=COMPASS.index)
     if re and len(re) / len(asp) >= 0.5:
@@ -124,17 +128,20 @@ def classify(t, fc, cfg, wind, reactive):
         manage.append("don't linger in gullies, creeks or runouts")
     if not (t.get('elevation_ft') or {}).get('confirmed'):
         factors.append("elevation is an estimate")
-    manage.append("use small test slopes and hand pits (NWAC's advice for today)") if any(p['name'].lower().startswith(('storm','wind')) for p in fc['problems']) else None
+    manage.append("use small test slopes and hand pits") if any(p['name'].lower().startswith(('storm','wind')) for p in fc['problems']) else None
     group = 'ruled out' if (avg >= 30 or worry >= 5) else 'worth a look'
     # de-duplicate, keep order
     seen=set(); manage=[m for m in manage if not (m in seen or seen.add(m))]
-    return group, factors, manage
+    return group, factors, manage, worry
 
 def main(a):
     lib = json.load(open(find_tours()))
     fcs = load_forecasts()
     results = []
     wind, reactive = parse_kv(a, '--wind'), parse_kv(a, '--reactive')
+    notes = {}
+    for i, x in enumerate(a):
+        if x == '--note': z, v = a[i+1].split('=', 1); notes.setdefault(z, []).append(v)
     out = []
     zones = sorted({t['zone'] for t in lib['tours']})
     for z in zones:
@@ -146,13 +153,14 @@ def main(a):
                    f"Problem: " + '; '.join(f"{p['name']} ({p['likelihood']}, size {'-'.join(p['size'])})" for p in fc['problems']))
         if z in wind: out.append(f"Winds used: from {','.join(wind[z])}.")
         if z in reactive: out.append(f"Extra-reactive aspects used: {','.join(reactive[z])}.")
+        for n in notes.get(z, []): out.append(f"NWAC reported: {n}")
         res = {'worth a look':[], 'ruled out':[], 'needs data':[]}
         cfg = lib['nwac_bands_ft'].get(z, lib['nwac_bands_ft']['default'])
         for t in lib['tours']:
             if t['zone'] != z: continue
-            g, f, m = classify(t, fc, cfg, wind, reactive)
+            g, f, m, w = classify(t, fc, cfg, wind, reactive)
             res[g].append((t, f, m))
-            results.append({"id": t['id'], "zone": z, "group": g, "factors": f, "manage": m,
+            results.append({"id": t['id'], "zone": z, "group": g, "factors": f, "manage": m, "worry": w,
                             "forecast_product": fc.get('product_id'), "forecast_expires": fc.get('expires')})
         out.append(f"\n### Worth a look (still has risk: these are the factors to weigh)")
         for t, f, m in res['worth a look']:
@@ -171,6 +179,6 @@ def main(a):
     txt = '\n'.join(out)
     if '--out' in a: open(a[a.index('--out')+1], 'w').write(txt)
     if '--json' in a:
-        json.dump({"winds": wind, "reactive": reactive, "results": results}, open(a[a.index('--json')+1], 'w'), indent=1)
+        json.dump({"winds": wind, "reactive": reactive, "notes": notes, "results": results}, open(a[a.index('--json')+1], 'w'), indent=1)
     print(txt)
 if __name__ == '__main__': main(sys.argv[1:])

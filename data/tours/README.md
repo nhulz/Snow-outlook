@@ -32,8 +32,8 @@ for now) and `accuracy` (what the point does and doesn't tell you). Anchors are 
 summits, lakes or ski areas (via topozone.com / Wikipedia), each checked against USGS 3DEP
 terrain tiles (all within ~70 ft). **They are not route lines.** 26 tours have an anchor;
 Stormy's and Moonlight Bowl only have the Stevens Pass trailhead (the bowl is east of Heather
-Ridge, north of US 2, but no coordinates were found). Yodelin uses the Lichtenberg summit as its
-area anchor. Real lines need GPX tracks (Backtrack's app, your own GPS, or guidebook maps);
+Ridge, north of US 2, but no coordinates were found). Yodelin uses the start of its
+Alternate Approach. Real lines need GPX tracks (Backtrack's app, your own GPS, or guidebook maps);
 drop them in and they can be added as `track`.
 
 `scripts/import_gpx.py FOLDER --area NAME --zone SLUG --dry-run` measures GPX lines on the map's
@@ -42,11 +42,16 @@ repo is public: check a source's terms before committing its route lines (`data/
 ignored by git until then).
 
 ## On the map
-`map.html` shows a pin for each place and lists its tours in the panel. A tour's group and ways to
-manage appear only when `sort_<date>.json` was made for the forecast on screen (same
-`forecast_product`; the date is the Pacific day the forecast expires). On other days the map says
-the tours aren't sorted and shows only how the live forecast lines up with each tour's aspects and
-elevation. So: refresh `data/nwac/forecasts/`, run the sort, and commit the new file to bring groups back.
+`map.html` lists the zone's tours in their own panel (a second page of the sheet on phones), with
+pins that open the same pages. The list is sorted in one of two ways:
+1. From `sort_<date>.json`, if it was made for the forecast on screen (same `forecast_product`; the
+   date is the Pacific day the forecast expires). It carries the winds, reactive aspects and notes
+   someone read out of NWAC's text.
+2. Otherwise by the same rules in `avy-core.js` (`classify`), applied to the live forecast. Nobody
+   has read the wind, so every aspect counts as possibly loaded.
+
+Within a group, the fewest concerns (`worry`) come first. An expired forecast is never sorted.
+Change the rules in both places: a test fails if `classify` and `sort_tours.py` disagree.
 
 ## How the sort works (deliberately simple and visible)
 Model entry (Stormy's, Dec 28):

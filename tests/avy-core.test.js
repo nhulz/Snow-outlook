@@ -88,3 +88,16 @@ test('tour library uses the same bands as NWAC and every tour has a map point in
   for (const s of ['stevens-pass', 'snoqualmie-pass']) assert.deepEqual([lib.nwac_bands_ft[s].lower_below, lib.nwac_bands_ft[s].upper_above], [zone(s).middleFt, zone(s).upperFt]);
   for (const t of lib.tours) { const g = geo.features.find(x => x.properties.id === t.id); assert.ok(g && A.inZone(...g.geometry.coordinates, zone(t.zone)), t.id); }
 });
+test('the map sorts tours exactly like scripts/sort_tours.py', () => {
+  const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process'), root = path.join(__dirname, '..');
+  const lib = require('../data/tours/tours.json'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sort-')), slugs = ['stevens-pass', 'snoqualmie-pass'];
+  for (const [winds, reactive] of [[['E', 'SW'], ['S', 'SE', 'SW']], [['S', 'SE', 'E'], []], [A.COMPASS, []]]) {
+    const out = path.join(dir, 'o.json'), args = slugs.flatMap(z => ['--wind', `${z}=${winds}`, ...(reactive.length ? ['--reactive', `${z}=${reactive}`] : [])]);
+    execFileSync('python3', [path.join(root, 'scripts/sort_tours.py'), ...args, '--json', out]);
+    for (const r of JSON.parse(fs.readFileSync(out)).results) {
+      const f = A.normalize(JSON.parse(fs.readFileSync(path.join(root, `data/nwac/forecasts/${r.zone}.json`))));
+      const { group, factors, manage, worry } = r; assert.deepEqual(A.classify(lib.tours.find(t => t.id === r.id), f, zone(r.zone), winds, reactive), { group, factors, manage, worry }, r.id);
+    }
+  }
+  fs.rmSync(dir, { recursive: true });
+});
