@@ -36,6 +36,11 @@ Ridge, north of US 2, but no coordinates were found). Yodelin uses the Lichtenbe
 area anchor. Real lines need GPX tracks (Backtrack's app, your own GPS, or guidebook maps);
 drop them in and they can be added as `track`.
 
+`scripts/import_gpx.py FOLDER --area NAME --zone SLUG --dry-run` measures GPX lines on the map's
+terrain (length, elevations, ground steepness, aspects) and compares them with the library. This
+repo is public: check a source's terms before committing its route lines (`data/tours/tracks/` is
+ignored by git until then).
+
 ## On the map
 `map.html` shows a pin for each place and lists its tours in the panel. A tour's group and ways to
 manage appear only when `sort_<date>.json` was made for the forecast on screen (same

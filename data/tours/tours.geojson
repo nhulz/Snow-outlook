@@ -58,8 +58,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -121.09093,
-     47.78789
+     -121.0724,
+     47.7688
     ]
    },
    "properties": {
@@ -67,9 +67,9 @@
     "name": "Yodelin Descent 1",
     "area": "Yodelin",
     "zone": "stevens-pass",
-    "point": "Lichtenberg Mountain summit",
+    "point": "Yodelin",
     "point_kind": "anchor",
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed",
     "aspects": [
      "NW",
      "N",
@@ -86,8 +86,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -121.09093,
-     47.78789
+     -121.0724,
+     47.7688
     ]
    },
    "properties": {
@@ -95,9 +95,9 @@
     "name": "Yodelin Descent 2",
     "area": "Yodelin",
     "zone": "stevens-pass",
-    "point": "Lichtenberg Mountain summit",
+    "point": "Yodelin",
     "point_kind": "anchor",
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed",
     "aspects": [
      "NW",
      "N"
@@ -112,8 +112,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -121.09093,
-     47.78789
+     -121.0724,
+     47.7688
     ]
    },
    "properties": {
@@ -121,9 +121,9 @@
     "name": "Yodelin Descent 3",
     "area": "Yodelin",
     "zone": "stevens-pass",
-    "point": "Lichtenberg Mountain summit",
+    "point": "Yodelin",
     "point_kind": "anchor",
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed",
     "aspects": [
      "NW",
      "N"
@@ -138,8 +138,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -121.09093,
-     47.78789
+     -121.0724,
+     47.7688
     ]
    },
    "properties": {
@@ -147,9 +147,9 @@
     "name": "Yodelin Descent 4",
     "area": "Yodelin",
     "zone": "stevens-pass",
-    "point": "Lichtenberg Mountain summit",
+    "point": "Yodelin",
     "point_kind": "anchor",
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found",
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed",
     "aspects": [
      "E",
      "SE",

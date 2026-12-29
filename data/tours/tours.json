@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "about": "Tour library for Stevens Pass and Snoqualmie Pass. A starting list to check against NWAC, not a list of safe terrain.",
  "fields": {
   "slope_deg": "avg and max along Backtrack's drawn line (max can be a short roll)",
@@ -146,7 +146,6 @@
    "terrain_traps": "unconfirmed",
    "beginner_note": "Low average angle; one steeper pitch to find on the map.",
    "unconfirmed": [
-    "elevation",
     "overhead_hazard",
     "terrain_traps"
    ],
@@ -165,10 +164,10 @@
    "length_mi": 0.5,
    "vert_ft": 737,
    "elevation_ft": {
-    "top": null,
-    "bottom": null,
-    "confirmed": false,
-    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+    "top": 4990,
+    "bottom": 4250,
+    "confirmed": true,
+    "basis": "measured along Backtrack's drawn GPX line on the map terrain, Dec 29 (scripts/import_gpx.py), rounded"
    },
    "aspects": [
     "NW",
@@ -182,15 +181,15 @@
    },
    "location": {
     "anchor": {
-     "name": "Lichtenberg Mountain summit",
-     "lat": 47.78789,
-     "lon": -121.09093,
-     "elev_ft": 5777,
-     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+     "name": "Yodelin",
+     "lat": 47.7688,
+     "lon": -121.0724,
+     "elev_ft": 4150,
+     "source": "start of the Alternate Approach GPX exported from Backtrack, Dec 29; elevation from the map terrain"
     },
     "trailhead": null,
     "track": null,
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed"
    }
   },
   {
@@ -201,7 +200,6 @@
    "terrain_traps": "unconfirmed",
    "beginner_note": "Lowest max angle in the Stevens list. Backtrack and Mountaineers both call Yodelin novice-friendly and good on higher-danger days.",
    "unconfirmed": [
-    "elevation",
     "overhead_hazard",
     "terrain_traps"
    ],
@@ -220,10 +218,10 @@
    "length_mi": 0.6,
    "vert_ft": 1010,
    "elevation_ft": {
-    "top": null,
-    "bottom": null,
-    "confirmed": false,
-    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+    "top": 4850,
+    "bottom": 3850,
+    "confirmed": true,
+    "basis": "measured along Backtrack's drawn GPX line on the map terrain, Dec 29 (scripts/import_gpx.py), rounded"
    },
    "aspects": [
     "NW",
@@ -235,15 +233,15 @@
    },
    "location": {
     "anchor": {
-     "name": "Lichtenberg Mountain summit",
-     "lat": 47.78789,
-     "lon": -121.09093,
-     "elev_ft": 5777,
-     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+     "name": "Yodelin",
+     "lat": 47.7688,
+     "lon": -121.0724,
+     "elev_ft": 4150,
+     "source": "start of the Alternate Approach GPX exported from Backtrack, Dec 29; elevation from the map terrain"
     },
     "trailhead": null,
     "track": null,
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed"
    }
   },
   {
@@ -254,7 +252,6 @@
    "terrain_traps": "unconfirmed",
    "beginner_note": "Moderate, with a 35 deg pitch.",
    "unconfirmed": [
-    "elevation",
     "overhead_hazard",
     "terrain_traps"
    ],
@@ -273,10 +270,10 @@
    "length_mi": 0.6,
    "vert_ft": 1399,
    "elevation_ft": {
-    "top": null,
-    "bottom": null,
-    "confirmed": false,
-    "basis": "Yodelin is about 4,200 ft (yellowleaf.org); Backtrack approaches climb 704 or 1,777 ft, so tops are roughly 4,900-5,800 ft. Which approach goes with which descent is unknown."
+    "top": 5250,
+    "bottom": 3850,
+    "confirmed": true,
+    "basis": "measured along Backtrack's drawn GPX line on the map terrain, Dec 29 (scripts/import_gpx.py), rounded"
    },
    "aspects": [
     "NW",
@@ -288,15 +285,15 @@
    },
    "location": {
     "anchor": {
-     "name": "Lichtenberg Mountain summit",
-     "lat": 47.78789,
-     "lon": -121.09093,
-     "elev_ft": 5777,
-     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+     "name": "Yodelin",
+     "lat": 47.7688,
+     "lon": -121.0724,
+     "elev_ft": 4150,
+     "source": "start of the Alternate Approach GPX exported from Backtrack, Dec 29; elevation from the map terrain"
     },
     "trailhead": null,
     "track": null,
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed"
    }
   },
   {
@@ -342,15 +339,15 @@
    },
    "location": {
     "anchor": {
-     "name": "Lichtenberg Mountain summit",
-     "lat": 47.78789,
-     "lon": -121.09093,
-     "elev_ft": 5777,
-     "source": "USGS GNIS name via topozone.com; elevation checked against USGS 3DEP terrain tiles"
+     "name": "Yodelin",
+     "lat": 47.7688,
+     "lon": -121.0724,
+     "elev_ft": 4150,
+     "source": "start of the Alternate Approach GPX exported from Backtrack, Dec 29; elevation from the map terrain"
     },
     "trailhead": null,
     "track": null,
-    "accuracy": "area anchor only: Yodelin sits at the base of Lichtenberg (Backtrack's 'Lichtenberg approach via Yodelin'); Yodelin trailhead coordinates not found"
+    "accuracy": "where Backtrack's Alternate Approach line starts, about 4,150 ft; the parking spot itself is not confirmed"
    }
   },
   {
